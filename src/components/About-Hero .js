@@ -160,8 +160,8 @@ function Hero() {
   return (
     <>
       <Box ref={rootRef} className="hero-bg !mb-0">
-        <Box className="container xl:px-0 lg:px-10 md:px-10 sm:px-4 xsm:px-2 xxs:px-2 xxxs:px-2">
-          <Box className="relative xl:h-[700px] lg:h-[700px] md:h-[700px] sm:h-[650px] xsm:h-[640px] xxs:h-[630px] xxxs:h-[630px]">
+        <Box className="container xl:px-0 lg:px-10 md:px-10 px-4">
+          <Box className="relative xl:h-[700px] lg:h-[700px] md:h-[700px] h-auto">
             <Box>
               <Box className="about-hero-content-box">
                 <Button className="about-hero-pill !py-2 shadow-xl !w-[160px] !rounded-[50px] !bg-white hover:!bg-ersPrimary hover:!text-white !text-base !font-[500] font-poppins leading-[140%] !text-[#3CB7EE] !capitalize xl:!mb-8 lg:!mb-12 md:!mb-12 sm:!mb-6 xsm:!mb-4 xxs:!mb-4 xxxs:!mb-4">
@@ -187,7 +187,7 @@ function Hero() {
                   We serve as a strategic technology partner to organizations
                   worldwide, delivering long-term value well beyond product launch.
                 </Typography>
-                <Box sx={{ width: "100%", height: "200px" }}>
+                <Box sx={{ width: "100%", minHeight: "200px" }}>
                   <Box>
                     <Tabs
                       value={value}

@@ -178,18 +178,18 @@ function FeaturedProjects({ initialProjects = [] }) {
           </Reveal>
         </Box>
 
-        <Box className="w-[90%] max-w-full mx-auto pt-6">
+        <Box className="w-[94%] sm:w-[90%] max-w-full mx-auto pt-4 sm:pt-6">
           {/* Filter Tabs using sliding underline */}
           <SlidingUnderlineTabs
             tabs={FILTER_TABS}
             activeKey={selected}
             onChange={handleCategory}
-            className="mb-16"
+            className="mb-8 md:mb-14"
           />
 
           {/* Project Cards Grid with min-height to prevent jump */}
-          <Box ref={gridContainerRef} className="h-full min-h-[500px] mb-32">
-            <Grid container spacing={6}>
+          <Box ref={gridContainerRef} className="h-full min-h-[500px] mb-14 lg:mb-28">
+            <Grid container spacing={4} rowSpacing={6}>
               {data.map((item, i) => (
                 <Grid
                   key={item.id || item.name || i}
@@ -200,12 +200,12 @@ function FeaturedProjects({ initialProjects = [] }) {
                   lg={4}
                   className="portfolio-card-item"
                 >
-                  <Box className="portfolio-img-wrapper block w-[90%] h-[250px] mb-6 mx-auto portfolio-container rounded-[15px] relative">
+                  <Box className="portfolio-img-wrapper block w-full sm:w-[90%] h-[240px] sm:h-[250px] mb-5 mx-auto portfolio-container rounded-[15px] relative">
                     <Image
                       width={1000}
                       height={1000}
                       src={item.imageUrl}
-                      className="w-[90%] h-full rounded-[15px] object-cover portfolio-image"
+                      className="w-full h-full rounded-[15px] object-cover portfolio-image"
                       alt={item.name}
                     />
                     <div className="overlay">
@@ -230,7 +230,7 @@ function FeaturedProjects({ initialProjects = [] }) {
                         {item.name}
                       </Typography>
                     </Link>
-                    <Box className="flex items-center justify-center text-center gap-2">
+                    <Box className="flex flex-wrap items-center justify-center text-center gap-x-2 gap-y-1">
                       <Typography
                         variant="body2"
                         gutterBottom

@@ -99,7 +99,7 @@ function Header() {
         setDdOpen(false);
       }
     };
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia("(min-width: 768px)");
     const onMq = (e) => e.matches && closeMenu();
     router.events.on("routeChangeStart", onRoute);
     window.addEventListener("keydown", onKey);

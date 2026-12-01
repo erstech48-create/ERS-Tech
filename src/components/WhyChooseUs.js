@@ -112,12 +112,12 @@ function WhyChooseUs() {
           </Reveal>
         </Box>
 
-        <Box className="w-[90%] max-w-full mx-auto mt-[6rem] choose-us pb-[5rem]">
-          <Grid container spacing={4} mb={10} rowGap={6}>
+        <Box className="w-[92%] sm:w-[90%] max-w-full mx-auto mt-[5rem] sm:mt-[6rem] choose-us pb-[4rem] sm:pb-[5rem]">
+          <Grid container spacing={4} mb={10} rowGap={8}>
             <Grid item xs={12} sm={6} md={6} lg={3}>
-              <Box className="choose-card-item card-hover-lift bg-white border-[3px] border-[#C1ECFB] rounded-[15px] h-[350px] min-h-full relative p-4">
-                <Box className="h-[50px]">
-                  <Box className="choose-icon-badge w-[110px] h-[110px] bg-gradient-to-r from-[#27B4EE] to-[#115DCE] rounded-[50%] flex justify-center items-center absolute -top-[18%] left-[50%] -translate-x-[50%] shadow-lg">
+              <Box className="choose-card-item card-hover-lift bg-white border-[3px] border-[#C1ECFB] rounded-[15px] min-h-[340px] h-full relative p-5 pb-6">
+                <Box className="h-[56px]">
+                  <Box className="choose-icon-badge w-[100px] h-[100px] sm:w-[110px] sm:h-[110px] bg-gradient-to-r from-[#27B4EE] to-[#115DCE] rounded-[50%] flex justify-center items-center absolute -top-[52px] left-[50%] -translate-x-[50%] shadow-lg">
                     <Image
                       src={Innovation}
                       className="w-[40%] object-cover"
@@ -147,9 +147,9 @@ function WhyChooseUs() {
             </Grid>
 
             <Grid item xs={12} sm={6} md={6} lg={3}>
-              <Box className="choose-card-item card-hover-lift bg-white border-[3px] border-[#C1ECFB] rounded-[15px] h-[350px] min-h-full relative p-4">
-                <Box className="h-[50px]">
-                  <Box className="choose-icon-badge w-[110px] h-[110px] bg-gradient-to-r from-[#27B4EE] to-[#115DCE] rounded-[50%] flex justify-center items-center absolute -top-[18%] left-[50%] -translate-x-[50%] shadow-lg">
+              <Box className="choose-card-item card-hover-lift bg-white border-[3px] border-[#C1ECFB] rounded-[15px] min-h-[340px] h-full relative p-5 pb-6">
+                <Box className="h-[56px]">
+                  <Box className="choose-icon-badge w-[100px] h-[100px] sm:w-[110px] sm:h-[110px] bg-gradient-to-r from-[#27B4EE] to-[#115DCE] rounded-[50%] flex justify-center items-center absolute -top-[52px] left-[50%] -translate-x-[50%] shadow-lg">
                     <Image
                       src={quality}
                       className="w-[40%] object-cover"
@@ -180,9 +180,9 @@ function WhyChooseUs() {
             </Grid>
 
             <Grid item xs={12} sm={6} md={6} lg={3}>
-              <Box className="choose-card-item card-hover-lift bg-white border-[3px] border-[#C1ECFB] rounded-[15px] h-[350px] min-h-full relative p-4">
-                <Box className="h-[50px]">
-                  <Box className="choose-icon-badge w-[110px] h-[110px] bg-gradient-to-r from-[#27B4EE] to-[#115DCE] rounded-[50%] flex justify-center items-center absolute -top-[18%] left-[50%] -translate-x-[50%] shadow-lg">
+              <Box className="choose-card-item card-hover-lift bg-white border-[3px] border-[#C1ECFB] rounded-[15px] min-h-[340px] h-full relative p-5 pb-6">
+                <Box className="h-[56px]">
+                  <Box className="choose-icon-badge w-[100px] h-[100px] sm:w-[110px] sm:h-[110px] bg-gradient-to-r from-[#27B4EE] to-[#115DCE] rounded-[50%] flex justify-center items-center absolute -top-[52px] left-[50%] -translate-x-[50%] shadow-lg">
                     <Image
                       src={teamwork}
                       className="w-[40%] object-cover"
@@ -212,9 +212,9 @@ function WhyChooseUs() {
             </Grid>
 
             <Grid item xs={12} sm={6} md={6} lg={3}>
-              <Box className="choose-card-item card-hover-lift bg-white border-[3px] border-[#C1ECFB] rounded-[15px] h-[350px] min-h-full relative p-4">
-                <Box className="h-[50px]">
-                  <Box className="choose-icon-badge w-[110px] h-[110px] bg-gradient-to-r from-[#27B4EE] to-[#115DCE] rounded-[50%] flex justify-center items-center absolute -top-[18%] left-[50%] -translate-x-[50%] shadow-lg">
+              <Box className="choose-card-item card-hover-lift bg-white border-[3px] border-[#C1ECFB] rounded-[15px] min-h-[340px] h-full relative p-5 pb-6">
+                <Box className="h-[56px]">
+                  <Box className="choose-icon-badge w-[100px] h-[100px] sm:w-[110px] sm:h-[110px] bg-gradient-to-r from-[#27B4EE] to-[#115DCE] rounded-[50%] flex justify-center items-center absolute -top-[52px] left-[50%] -translate-x-[50%] shadow-lg">
                     <Image
                       src={support}
                       className="w-[40%] object-cover"

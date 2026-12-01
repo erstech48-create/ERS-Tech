@@ -130,7 +130,8 @@ function HowWeDo() {
           </Reveal>
         </Box>
 
-        <Box className="w-[90%] max-w-[1200px] mx-auto mt-5 pt-5 relative how-we-do-box">
+        {/* Desktop >= 1024px: 6-step horizontal wave timeline */}
+        <Box className="hidden lg:block w-[90%] max-w-[1200px] mx-auto mt-5 pt-5 relative how-we-do-box">
           {/* Connector Paths Layer (Desktop only) */}
           <div className="hidden lg:block absolute top-[60px] left-[60px] right-[60px] h-[40px] pointer-events-none z-0">
             <svg className="w-full h-full" viewBox="0 0 1000 40" fill="none">
@@ -205,6 +206,33 @@ function HowWeDo() {
             ))}
           </div>
         </Box>
+
+        {/* Mobile & Tablet < 1024px: clean readable step grid */}
+        <div className="lg:hidden w-[92%] max-w-[760px] mx-auto mt-4 grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5">
+          {steps.map((st, i) => (
+            <div
+              key={i}
+              className="how-step-col bg-white border border-[#C1ECFB] rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center shadow-sm"
+            >
+              <div className="bg-[#F6F6F4] w-[76px] h-[76px] flex justify-center items-center rounded-full mb-3">
+                <div className="bg-gradient-to-r from-[#28B8EF] to-[#115BD0] w-[62px] h-[62px] flex justify-center items-center rounded-full shadow-md">
+                  <Image src={st.img} className="w-[32px] h-[32px] object-contain" alt={st.title} />
+                </div>
+              </div>
+              <span className="inline-block px-3 py-0.5 rounded-full bg-gradient-to-r from-[#4CADEA] to-[#115AD0] text-white text-[11px] font-semibold font-poppins capitalize mb-2">
+                {st.step}
+              </span>
+              <Typography
+                variant="h6"
+                component="h3"
+                className="!text-sm sm:!text-base !font-[600] font-poppins uppercase text-gray-800"
+              >
+                {st.title}
+              </Typography>
+              <span className="gradient-b-border mt-2"></span>
+            </div>
+          ))}
+        </div>
       </Box>
     </>
   );

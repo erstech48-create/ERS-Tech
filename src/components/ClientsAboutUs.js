@@ -27,12 +27,14 @@ function ClientsAboutUs({ Heading, Testimonials }) {
         nextButtonRef.current.style.setProperty("display", "none", "important");
         prevButtonRef.current.style.setProperty("display", "none", "important");
       } else {
+        nextButtonRef.current.style.setProperty("display", "flex", "important");
+        prevButtonRef.current.style.setProperty("display", "flex", "important");
         nextButtonRef.current.style.setProperty("right", "-50px", "important");
         prevButtonRef.current.style.setProperty("left", "-50px", "important");
       }
     };
 
-    const mediaQuery = window.matchMedia("(max-width: 600px)");
+    const mediaQuery = window.matchMedia("(max-width: 1023px)");
     handleMediaQuery(mediaQuery);
     if (mediaQuery.addEventListener) {
       mediaQuery.addEventListener("change", handleMediaQuery);

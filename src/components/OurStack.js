@@ -93,13 +93,13 @@ function OurStack({ initialStack = null, allStacks = null }) {
         </Typography>
       </Box>
 
-      <Box className="w-[80%] max-w-[100%] m-auto">
+      <Box className="w-[94%] sm:w-[90%] lg:w-[80%] max-w-[100%] m-auto">
         {/* Animated Sliding Underline Tabs */}
         <SlidingUnderlineTabs
           tabs={TABS}
           activeKey={selected}
           onChange={handleTabChange}
-          className="mb-12"
+          className="mb-8 md:mb-12"
         />
 
         {/* Stable container with min-height and smooth fade transition */}

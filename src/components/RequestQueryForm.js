@@ -39,7 +39,7 @@ function RequestQueryForm() {
   return (
     <>
       <Box id="contact" className="scroll-mt-28">
-        <Grid container className="!w-10/12 !mx-auto">
+        <Grid container className="!w-[94%] sm:!w-[90%] lg:!w-10/12 !mx-auto">
           <Grid container spacing={2}>
             <Grid item xs={12} sm={12} md={3} lg={3}>
               <Box className="bg-white shadow-xl pb-6 xl:h-[450px] lg:h-[450px] md:h-full sm:h-full xsm:h-full xxs:h-full xxxs:h-full min-h-full">
@@ -77,14 +77,14 @@ function RequestQueryForm() {
             </Grid>
             <Grid item xs={12} sm={12} md={9} lg={9} className="relative">
               <Box className="request-form-bg"></Box>
-              <Box className="request-form bg-white shadow-xl p-4">
-                <Box className="relative h-[70px]">
+              <Box className="request-form bg-white shadow-xl p-3 sm:p-4">
+                <Box className="relative h-[50px] sm:h-[70px]">
                   <Box className="arrow-bg-img"></Box>
                 </Box>
                 <Grid
                   container
-                  spacing={4}
-                  className="xl:h-[520px] lg:h-[580px] md:h-full sm:h-full xsm:h-full xxs:h-full xxxs:h-full min-h-full px-4"
+                  spacing={3}
+                  className="xl:h-[520px] lg:h-[580px] md:h-full sm:h-full xsm:h-full xxs:h-full xxxs:h-full min-h-full px-1 sm:px-4"
                 >
                   <Grid item xs={12} sm={12} md={6} lg={7} sx={{ order: { xs: 2, md: 1 ,lg:1} }}>
                     <Box className="block text-start mb-6">
