@@ -43,4 +43,5 @@ next-env.d.ts
 *.rar
 
 # ide & editor settings
+.vscode/
 .idea/
