@@ -28,12 +28,14 @@ function Projects({ title }) {
         nextButtonRef.current.style.setProperty("display", "none", "important");
         prevButtonRef.current.style.setProperty("display", "none", "important");
       } else {
-        nextButtonRef.current.style.setProperty("right", "-80px", "important");
-        prevButtonRef.current.style.setProperty("left", "-80px", "important");
+        nextButtonRef.current.style.setProperty("display", "flex", "important");
+        prevButtonRef.current.style.setProperty("display", "flex", "important");
+        nextButtonRef.current.style.setProperty("right", "-50px", "important");
+        prevButtonRef.current.style.setProperty("left", "-50px", "important");
       }
     };
 
-    const mediaQuery = window.matchMedia("(max-width: 600px)");
+    const mediaQuery = window.matchMedia("(max-width: 1023px)");
     handleMediaQuery(mediaQuery);
     if (mediaQuery.addEventListener) {
       mediaQuery.addEventListener("change", handleMediaQuery);
@@ -120,18 +122,6 @@ function Projects({ title }) {
               }}
               spaceBetween={60}
               slidesPerView={3}
-              onInit={() => {
-                const nextButton = document.querySelector(
-                  ".swiper-button-next"
-                );
-                const prevButton = document.querySelector(
-                  ".swiper-button-prev"
-                );
-                if (nextButton && prevButton) {
-                  nextButton.style.setProperty("right", "-80px", "important");
-                  prevButton.style.setProperty("left", "-80px", "important");
-                }
-              }}
               breakpoints={{
                 320: {
                   slidesPerView: 1,

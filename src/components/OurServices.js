@@ -155,41 +155,43 @@ function OurServices({ title, page }) {
             </Typography>
           </Reveal>
         </Box>
-        <Box className="w-[80%] max-w-[100%] m-auto">
+        <Box className="w-[92%] sm:w-[90%] lg:w-[80%] max-w-[100%] m-auto">
           <Grid container direction={"row"} justify="center" spacing={2}>
             {Services.map((data, i) => {
               return (
                 <Grid key={data.id || data.title || i} item xs={12} sm={6} md={6} lg={4}>
-                  <Box className="card service-batch-card card-hover-lift relative shadow p-4 rounded-[10px] services-shadow bg-white">
-                    <Box className="card-body h-[300px] min-h-full">
-                      <Box className="service-icon-circle bg-[rgba(41,188,241,0.1)] rounded-[50%] w-[100px] h-[100px] flex justify-center items-center mb-6">
-                        <Image
-                          src={data.image}
-                          className="w-[40%] object-cover"
-                          alt={data.title || "Service icon"}
-                        />
-                      </Box>
-                      <Box className="block text-start">
-                        <Typography
-                          className="!text-lg !font-[500] text-start font-poppins"
-                          variant="h6"
-                          component="h3"
-                          gutterBottom
-                        >
-                          {data.title}
-                        </Typography>
-                        <Typography
-                          className="!text-[14px] !font-[400] !leading-normal font-poppins"
-                          variant="subtitle1"
-                          component={"p"}
-                          gutterBottom
-                        >
-                          {data.description}
-                        </Typography>
+                  <Box className="card service-batch-card card-hover-lift relative shadow p-4 sm:p-5 rounded-[10px] services-shadow bg-white h-full">
+                    <Box className="card-body min-h-[280px] h-full flex flex-col justify-between">
+                      <Box>
+                        <Box className="service-icon-circle bg-[rgba(41,188,241,0.1)] rounded-[50%] w-[90px] h-[90px] sm:w-[100px] sm:h-[100px] flex justify-center items-center mb-6">
+                          <Image
+                            src={data.image}
+                            className="w-[40%] object-cover"
+                            alt={data.title || "Service icon"}
+                          />
+                        </Box>
+                        <Box className="block text-start">
+                          <Typography
+                            className="!text-lg !font-[500] text-start font-poppins"
+                            variant="h6"
+                            component="h3"
+                            gutterBottom
+                          >
+                            {data.title}
+                          </Typography>
+                          <Typography
+                            className="!text-[14px] !font-[400] !leading-normal font-poppins"
+                            variant="subtitle1"
+                            component={"p"}
+                            gutterBottom
+                          >
+                            {data.description}
+                          </Typography>
+                        </Box>
                       </Box>
                       {page === "services" ? (
                         <Link
-                          className="absolute bottom-0 text-[14px] text-ersPrimary !font-[400] font-poppins flex items-center pb-4 read-more-btn group"
+                          className="mt-4 pt-2 pb-1 text-[14px] text-ersPrimary !font-[400] font-poppins flex items-center read-more-btn group"
                           href="#contact"
                           onClick={handleContactClick}
                         >
@@ -201,7 +203,7 @@ function OurServices({ title, page }) {
                         </Link>
                       ) : (
                         <Link
-                          className="absolute bottom-0 text-[14px] text-ersPrimary !font-[400] font-poppins flex items-center pb-4 read-more-btn group"
+                          className="mt-4 pt-2 pb-1 text-[14px] text-ersPrimary !font-[400] font-poppins flex items-center read-more-btn group"
                           href="/services"
                         >
                           Learn More &nbsp;
@@ -218,39 +220,41 @@ function OurServices({ title, page }) {
             })}
             {page === "services" && (
               <>
-                <Grid item xs={12} sm={6} md={6} lg={4}></Grid>
+                <Grid item xs={12} sm={6} md={6} lg={4} className="hidden lg:block"></Grid>
                 <Grid item xs={12} sm={6} md={6} lg={4}>
-                  <Box className="card service-7th-card card-hover-lift relative shadow p-4 rounded-[10px] services-shadow bg-white">
-                    <Box className="card-body h-[300px] min-h-full">
-                      <Box className="service-icon-circle bg-[rgba(41,188,241,0.1)] rounded-[50%] w-[100px] h-[100px] flex justify-center items-center mb-6">
-                        <Image
-                          src={TechnicalSupport}
-                          className="w-[40%] object-cover"
-                          alt="Technical support service icon"
-                        />
-                      </Box>
-                      <Box className="block text-start">
-                        <Typography
-                          className="!text-lg !font-[500] text-start font-poppins"
-                          variant="h6"
-                          component="h3"
-                          gutterBottom
-                        >
-                          {"Technical Support"}
-                        </Typography>
-                        <Typography
-                          className="!text-[14px] !font-[400] !leading-normal font-poppins"
-                          variant="subtitle1"
-                          component={"p"}
-                          gutterBottom
-                        >
-                          We provide reliable technical support to ensure your
-                          systems run smoothly, addressing issues promptly and
-                          enhancing overall efficiency.
-                        </Typography>
+                  <Box className="card service-7th-card card-hover-lift relative shadow p-4 sm:p-5 rounded-[10px] services-shadow bg-white h-full">
+                    <Box className="card-body min-h-[280px] h-full flex flex-col justify-between">
+                      <Box>
+                        <Box className="service-icon-circle bg-[rgba(41,188,241,0.1)] rounded-[50%] w-[90px] h-[90px] sm:w-[100px] sm:h-[100px] flex justify-center items-center mb-6">
+                          <Image
+                            src={TechnicalSupport}
+                            className="w-[40%] object-cover"
+                            alt="Technical support service icon"
+                          />
+                        </Box>
+                        <Box className="block text-start">
+                          <Typography
+                            className="!text-lg !font-[500] text-start font-poppins"
+                            variant="h6"
+                            component="h3"
+                            gutterBottom
+                          >
+                            {"Technical Support"}
+                          </Typography>
+                          <Typography
+                            className="!text-[14px] !font-[400] !leading-normal font-poppins"
+                            variant="subtitle1"
+                            component={"p"}
+                            gutterBottom
+                          >
+                            We provide reliable technical support to ensure your
+                            systems run smoothly, addressing issues promptly and
+                            enhancing overall efficiency.
+                          </Typography>
+                        </Box>
                       </Box>
                       <Link
-                        className="absolute bottom-0 text-[14px] text-ersPrimary !font-[400] font-poppins flex items-center pb-4 read-more-btn group"
+                        className="mt-4 pt-2 pb-1 text-[14px] text-ersPrimary !font-[400] font-poppins flex items-center read-more-btn group"
                         href="#contact"
                         onClick={handleContactClick}
                       >
@@ -263,7 +267,7 @@ function OurServices({ title, page }) {
                     </Box>
                   </Box>
                 </Grid>
-                <Grid item xs={12} sm={6} md={6} lg={4}></Grid>
+                <Grid item xs={12} sm={6} md={6} lg={4} className="hidden lg:block"></Grid>
               </>
             )}
           </Grid>

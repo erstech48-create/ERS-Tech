@@ -297,18 +297,27 @@ html.hs-anim.hs-m .hs-call-go {
 html.hs-anim.hs-m .hs-call {
   left: 166px;
   width: calc(240px + var(--hs-dx));
+  max-width: calc(var(--hs-sw, 430px) - 186px);
   padding: 12px 14px;
   gap: 10px;
   border-radius: 14px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+html.hs-anim.hs-m .hs-call-txt {
+  min-width: 0;
+  flex: 1;
 }
 html.hs-anim.hs-m .hs-call small {
   font-size: 9px;
 }
 html.hs-anim.hs-m .hs-call-name {
   font-size: 16px;
+  overflow-wrap: break-word;
 }
 html.hs-anim.hs-m .hs-call-desc {
   font-size: 11.5px;
+  overflow-wrap: break-word;
 }
 
 /* 07 portfolio */
@@ -368,14 +377,15 @@ html.hs-anim.hs-m .hs-t-eyebrow {
 }
 html.hs-anim.hs-m .hs-t-h2 {
   left: 24px;
-  top: 50px;
-  width: calc(290px + var(--hs-dx));
-  font-size: 34px;
+  top: 48px;
+  width: calc(382px + var(--hs-dx));
+  font-size: 31px;
+  line-height: 1.12;
 }
 html.hs-anim.hs-m .hs-t-meta {
   left: 24px;
-  top: 150px;
-  width: 230px;
+  top: 162px;
+  width: calc(260px + var(--hs-dx) * 0.5);
   gap: 12px;
 }
 html.hs-anim.hs-m .hs-t-count {
@@ -389,7 +399,7 @@ html.hs-anim.hs-m .hs-t-bar {
   height: 3px;
 }
 html.hs-anim.hs-m .hs-tcards {
-  top: 210px;
+  top: 218px;
   gap: 16px;
 }
 html.hs-anim.hs-m .hs-tcard {
@@ -475,6 +485,11 @@ html.hs-anim.hs-m .hs-ring {
 html.hs-anim.hs-m .hs-cta {
   top: 410px;
   padding: 0 24px;
+  box-sizing: border-box;
+}
+html.hs-anim.hs-m .hs-cta-btns {
+  flex-wrap: wrap;
+  justify-content: center;
 }
 html.hs-anim.hs-m .hs-wm {
   font-size: 13px;
@@ -488,6 +503,12 @@ html.hs-anim.hs-m .hs-cta .hs-tagline {
 }
 
 /* keep the chain from showing through the headline on phones */
+html.hs-anim.hs-m .hs-chain {
+  z-index: 1;
+}
+html.hs-anim.hs-m .hs-calls {
+  z-index: 2;
+}
 html.hs-anim.hs-m .hs-chain-head::before {
   content: "";
   position: absolute;
@@ -500,5 +521,5 @@ html.hs-anim.hs-m .hs-chain-head::before {
   opacity: var(--hs-head-bg, 0);
 }
 html.hs-anim.hs-m .hs-chain-head {
-  z-index: 2;
+  z-index: 3;
 }

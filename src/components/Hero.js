@@ -231,9 +231,9 @@ function Hero() {
           </svg>
         </div>
 
-        <Box className="container lg:px-0 px-10 relative">
-          <Box className="relative xxl:h-[700px] xl:h-[600px] lg:h-[560px] md:h-[500px] sm:h-[600px] xsm:h-[600px] xxs:h-[600px] xxxs:h-[600px]">
-            <Box className="home-content-box max-w-[55%] xl:max-w-[58%] lg:max-w-[55%]">
+        <Box className="container lg:px-0 px-4 sm:px-8 relative">
+          <Box className="relative xxl:h-[700px] xl:h-[600px] lg:h-[560px] md:h-[500px] h-auto">
+            <Box className="home-content-box max-w-full md:max-w-[55%] xl:max-w-[58%] lg:max-w-[55%]">
               <Box className="hero-badge-pill flex items-center justify-content-start gap-[0.5rem] mb-3">
                 <Divider className="bg-white w-[20px] !border-[1px]opacity-80 " />
                 <Typography

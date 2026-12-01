@@ -106,7 +106,7 @@ function PriceTable() {
         className="4xl:!container xxxl:!container xxl:!container xl:!container lg:!container md:!container sm:max-w-full xsm:max-w-full xxs:max-w-full xxxs:max-w-full bg-[rgba(222,233,251,0.3)] pb-16 mb-16 overflow-hidden"
       >
         <Box className="mx-auto w-[1305px] max-w-full">
-          <Box className="block text-center pt-8 pb-12 w-[70%] m-auto mb-8">
+          <Box className="block text-center pt-8 pb-12 w-[92%] sm:w-[85%] md:w-[70%] m-auto mb-8">
             <Typography
               className="capitalize !text-3xl !font-[600] font-poppins !leading-[140%] !tracking-[-0.16px] text-center"
               variant="h2"
@@ -131,11 +131,11 @@ function PriceTable() {
               </Typography>
             </Reveal>
           </Box>
-          <Box className="w-[80%] max-w-full mx-auto">
+          <Box className="w-[92%] sm:w-[90%] lg:w-[80%] max-w-full mx-auto">
             <Grid container spacing={2} rowGap={8}>
               {/* Plan 1: Technical Support */}
               <Grid item xs={12} sm={6} md={4} lg={4}>
-                <Box className="pricing-plan-card pricing-card-hover bg-white shadow-xl rounded-[25px] mx-auto relative h-[600px] min-h-[95%] ba z-[1] border border-transparent">
+                <Box className="pricing-plan-card pricing-card-hover bg-white shadow-xl rounded-[25px] mx-auto relative min-h-[540px] lg:min-h-[600px] h-full flex flex-col pb-8 ba z-[1] border border-transparent">
                   <Box className="h-[70px]">
                     <Box className="w-[100px] h-[100px] rounded-[50px] flex justify-center items-center bg-gradient-to-b from-[#27B4EE] to-[#115DCE] ptable-circle shadow-md">
                       <Image
@@ -190,7 +190,7 @@ function PriceTable() {
                       </ListItem>
                     </List>
                   </Box>
-                  <Box className="text-center absolute bottom-0 left-[50%] transform -translate-x-[50%] -translate-y-[100%]">
+                  <Box className="text-center mt-auto pt-4">
                     <Button
                       type="button"
                       size="medium"
@@ -205,7 +205,7 @@ function PriceTable() {
 
               {/* Plan 2: Custom Development (Middle Card) */}
               <Grid item xs={12} sm={6} md={4} lg={4}>
-                <Box className="pricing-plan-card pricing-card-hover bg-white shadow-xl rounded-[25px] mx-auto relative h-[600px] min-h-[95%] ba z-[1] border border-transparent">
+                <Box className="pricing-plan-card pricing-card-hover bg-white shadow-xl rounded-[25px] mx-auto relative min-h-[540px] lg:min-h-[600px] h-full flex flex-col pb-8 ba z-[1] border border-transparent">
                   <Box className="h-[70px]">
                     <Box className="w-[100px] h-[100px] rounded-[50px] flex justify-center items-center bg-gradient-to-b from-[#27B4EE] to-[#115DCE] ptable-circle shadow-md">
                       <Image
@@ -260,7 +260,7 @@ function PriceTable() {
                       </ListItem>
                     </List>
                   </Box>
-                  <Box className="text-center absolute bottom-0 left-[50%] transform -translate-x-[50%] -translate-y-[100%]">
+                  <Box className="text-center mt-auto pt-4">
                     <Button
                       type="button"
                       size="medium"
@@ -275,7 +275,7 @@ function PriceTable() {
 
               {/* Plan 3: Dedicated Team */}
               <Grid item xs={12} sm={6} md={4} lg={4}>
-                <Box className="pricing-plan-card pricing-card-hover bg-white shadow-xl rounded-[25px] mx-auto relative h-[600px] min-h-[95%] ba z-[1] border border-transparent">
+                <Box className="pricing-plan-card pricing-card-hover bg-white shadow-xl rounded-[25px] mx-auto relative min-h-[540px] lg:min-h-[600px] h-full flex flex-col pb-8 ba z-[1] border border-transparent">
                   <Box className="h-[70px]">
                     <Box className="w-[100px] h-[100px] rounded-[50px] flex justify-center items-center bg-gradient-to-b from-[#27B4EE] to-[#115DCE] ptable-circle shadow-md">
                       <Image
@@ -330,7 +330,7 @@ function PriceTable() {
                       </ListItem>
                     </List>
                   </Box>
-                  <Box className="text-center absolute bottom-0 left-[50%] transform -translate-x-[50%] -translate-y-[100%]">
+                  <Box className="text-center mt-auto pt-4">
                     <Button
                       type="button"
                       size="medium"

@@ -10,6 +10,7 @@ export default function SlidingUnderlineTabs({
 }) {
   const containerRef = useRef(null);
   const [indicatorStyle, setIndicatorStyle] = useState({
+    top: 0,
     left: 0,
     width: 0,
     opacity: 0,
@@ -22,6 +23,7 @@ export default function SlidingUnderlineTabs({
     );
     if (activeBtn) {
       setIndicatorStyle({
+        top: activeBtn.offsetTop + activeBtn.offsetHeight - 3,
         left: activeBtn.offsetLeft,
         width: activeBtn.offsetWidth,
         opacity: 1,
@@ -31,15 +33,31 @@ export default function SlidingUnderlineTabs({
 
   useEffect(() => {
     updateIndicator();
+    if (containerRef.current && window.innerWidth < 768) {
+      const container = containerRef.current;
+      const activeBtn = container.querySelector(`[data-tab-key="${activeKey}"]`);
+      if (activeBtn) {
+        const targetLeft = activeBtn.offsetLeft - container.clientWidth / 2 + activeBtn.offsetWidth / 2;
+        container.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+      }
+    }
     const handleResize = () => updateIndicator();
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    let ro;
+    if (typeof ResizeObserver !== "undefined" && containerRef.current) {
+      ro = new ResizeObserver(updateIndicator);
+      ro.observe(containerRef.current);
+    }
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      ro?.disconnect();
+    };
   }, [activeKey, tabs]);
 
   return (
     <div
       ref={containerRef}
-      className={`relative flex items-center justify-center flex-wrap gap-4 lg:gap-8 pb-2 ${className}`}
+      className={`relative flex items-center justify-start md:justify-center flex-nowrap md:flex-wrap overflow-x-auto md:overflow-visible gap-2 md:gap-3 lg:gap-8 py-1 md:pb-2 px-1 md:px-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${className}`}
     >
       {tabs.map((tab) => {
         const isActive = activeKey === tab.key;
@@ -49,8 +67,10 @@ export default function SlidingUnderlineTabs({
             type="button"
             data-tab-key={tab.key}
             onClick={() => onChange(tab.key)}
-            className={`!capitalize !text-[16px] lg:!text-[18px] !font-[600] font-poppins !leading-[140%] !tracking-[-0.16px] px-2 py-1 transition-colors duration-200 cursor-pointer ${
-              isActive ? "text-ersPrimary" : "text-gray-700 hover:text-ersPrimary"
+            className={`flex-shrink-0 whitespace-nowrap !capitalize !text-[13px] sm:!text-[14px] md:!text-[14px] lg:!text-[18px] !font-[600] font-poppins !leading-[140%] !tracking-[-0.16px] px-3.5 py-2 md:px-2 md:py-1 rounded-full md:rounded-none transition-all duration-200 cursor-pointer ${
+              isActive
+                ? "bg-gradient-to-r from-[#29BCF1] to-[#0F53CE] text-white shadow-sm md:bg-none md:shadow-none md:text-ersPrimary"
+                : "bg-slate-100 text-gray-700 hover:bg-slate-200/70 md:bg-transparent md:hover:bg-transparent md:hover:text-ersPrimary"
             } ${buttonClassName}`}
           >
             {tab.label}
@@ -58,10 +78,11 @@ export default function SlidingUnderlineTabs({
         );
       })}
 
-      {/* Moving Underline Indicator */}
+      {/* Moving Underline Indicator (Tablet/Desktop >= 768px) */}
       <span
-        className="absolute bottom-0 h-[3px] rounded-full pointer-events-none transition-all duration-300 ease-out"
+        className="hidden md:block absolute h-[3px] rounded-full pointer-events-none transition-all duration-300 ease-out"
         style={{
+          top: `${indicatorStyle.top}px`,
           left: `${indicatorStyle.left}px`,
           width: `${indicatorStyle.width}px`,
           backgroundColor: indicatorColor,

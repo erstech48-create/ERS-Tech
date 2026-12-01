@@ -142,8 +142,8 @@ function FeaturedBlogs({ initialBlogs = null }) {
                         aria-label={`Read more about ${data.title}`}
                         className="block h-full group"
                       >
-                        <Box className="h-[430px] min-h-full relative">
-                          <Box className="blog-card-img-wrap block w-full h-[250px] mb-6 mx-auto rounded-[20px] relative z-[1]">
+                        <Box className="min-h-[430px] h-full relative flex flex-col pb-5">
+                          <Box className="blog-card-img-wrap block w-full h-[250px] mb-6 mx-auto rounded-[20px] relative z-[1] flex-shrink-0">
                             <Image
                               src={data.image ? data.image : dummy}
                               width={400}
@@ -154,23 +154,25 @@ function FeaturedBlogs({ initialBlogs = null }) {
                               alt={data.title || "Blog post preview"}
                             />
                           </Box>
-                          <Box className="text-start blog-content-box px-4">
-                            <Typography
-                              variant="h6"
-                              component="h3"
-                              gutterBottom
-                              className="blog-title-link !text-[16px] !font-[600] font-poppins !leading-[140%] !tracking-[-0.16px] capitalize !mb-4 transition-colors duration-200"
-                            >
-                              {data.title}
-                            </Typography>
-                            <Typography
-                              variant="body2"
-                              gutterBottom
-                              display={"block"}
-                              className="!text-[#8989A2] !text-sm !font-[400] font-poppins !leading-[160%] !tracking-[-0.16px] mb-6 line-clamp-2"
-                            >
-                              {truncateString(data.meta_description)}
-                            </Typography>
+                          <Box className="text-start blog-content-box px-4 flex-1 flex flex-col justify-between">
+                            <Box>
+                              <Typography
+                                variant="h6"
+                                component="h3"
+                                gutterBottom
+                                className="blog-title-link !text-[16px] !font-[600] font-poppins !leading-[140%] !tracking-[-0.16px] capitalize !mb-4 transition-colors duration-200"
+                              >
+                                {data.title}
+                              </Typography>
+                              <Typography
+                                variant="body2"
+                                gutterBottom
+                                display={"block"}
+                                className="!text-[#8989A2] !text-sm !font-[400] font-poppins !leading-[160%] !tracking-[-0.16px] mb-6 line-clamp-2"
+                              >
+                                {truncateString(data.meta_description)}
+                              </Typography>
+                            </Box>
                             <Box className="flex justify-between items-center w-[100%]">
                               <Typography
                                 variant="caption"

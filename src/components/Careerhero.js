@@ -167,8 +167,8 @@ function Careerhero({
         ref={rootRef}
         className={`hero-bg ${btnText === "Services" ? "!mb-12" : "!mb-[0rem]"} `}
       >
-        <Box className="container lg:px-0 px-10">
-          <Box className="relative xl:h-[700px] lg:h-[700px] md:h-[700px] sm:h-[650px] xsm:h-[650px] xxs:h-[600px] xxxs:h-[600px]">
+        <Box className="container lg:px-0 px-4 sm:px-8">
+          <Box className="relative xl:h-[700px] lg:h-[700px] md:h-[700px] h-auto">
             <Box className="hero-component-multi z-[2]">
               <Button className="career-hero-pill shadow-xl !w-[160px] !rounded-[50px] !bg-white !text-small !text-[#3CB7EE] !capitalize !mb-8 lg:!mb-9 hover:!bg-ersPrimary hover:!text-white !text-base !font-[500] font-poppins leading-[140%] !py-2">
                 {btnText}
