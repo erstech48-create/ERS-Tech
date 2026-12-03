@@ -49,7 +49,7 @@ function page() {
           { name: "Careers" },
         ]}
       />
-      <div className="w-full max-w-[1920px] mx-auto">
+      <div className="w-full">
         <Careerhero
           btnText={"Careers"}
           Mainheading={"Want to Be Part of <br /> an Innovative Team?"}
