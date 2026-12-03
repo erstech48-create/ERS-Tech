@@ -129,7 +129,7 @@ html.js-motion .motion-init-hidden {
 }
 
 .portfolio-container:hover img.portfolio-image {
-  transform: scale(1.05) !important;
+  transform: none !important;
 }
 
 /* Current Openings Card & Modal Motion */

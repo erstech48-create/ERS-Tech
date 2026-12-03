@@ -1519,17 +1519,17 @@
 .hs-pc-top {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #eef2f8;
+  background: #fff;
 }
 .hs-pc-top img {
-  object-fit: cover;
+  object-fit: contain;
   object-position: center center;
   transition: transform 0.5s ease;
 }
 .hs-pc:hover .hs-pc-top img {
-  transform: scale(1.015);
+  transform: none;
 }
 .hs-pc-body {
   padding: 20px 22px 24px;
@@ -2579,15 +2579,15 @@ html.hs-anim .hs-pf-track {
 }
 html.hs-anim .hs-pc {
   width: 640px;
-  height: 660px;
+  height: 700px;
   border-radius: 28px;
 }
 html.hs-anim .hs-pc-top {
-  aspect-ratio: auto;
-  height: 420px;
+  aspect-ratio: 4 / 3;
+  height: 480px;
 }
 html.hs-anim .hs-pc-body {
-  padding: 28px 34px;
+  padding: 22px 34px;
 }
 html.hs-anim .hs-pc h3 {
   font-size: 36px;

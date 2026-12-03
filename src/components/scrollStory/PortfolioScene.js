@@ -2,12 +2,12 @@ import React, { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useScene, ax, isMobile, seg, eio, lerp, rv, css } from "./engine";
-import Aconomy from "@/../public/assets/projects/aconomy.webp";
-import BCCOIN from "@/../public/assets/projects/bccoin.webp";
-import Focusmonk from "@/../public/assets/projects/focusmonk.webp";
-import Salharo from "@/../public/assets/projects/salharo.webp";
-import Wise1HRM from "@/../public/assets/projects/wise1hrm.webp";
-import ABot from "@/../public/assets/projects/a-bot.webp";
+import Aconomy from "@/../public/assets/projects/Mockups/aconomy-portfolio.png";
+import BCCOIN from "@/../public/assets/projects/Mockups/bccoin-portfolio.png";
+import Focusmonk from "@/../public/assets/projects/Mockups/focusmonk-portfolio.png";
+import Salharo from "@/../public/assets/projects/Mockups/salharo-portfolio.png";
+import Wise1HRM from "@/../public/assets/projects/Mockups/wise1ne-portfolio.png";
+import ABot from "@/../public/assets/projects/Mockups/a-bot-portfolio.png";
 
 const PROJECTS = [
   { name: "Aconomy", img: Aconomy, desc: "Crypto trading, exchange, debit cards & payments.", tags: ["Blockchain", "Exchange", "Cards"], slug: "aconomy", url: "https://aconomy.com/" },
@@ -77,7 +77,7 @@ export default function PortfolioScene() {
             {PROJECTS.map((pr, i) => (
               <article key={pr.slug} ref={(n) => (cards.current[i] = n)} className="hs-pc">
                 <Link href={`/portfolio/${pr.slug}`} className="hs-pc-top">
-                  <Image src={pr.img} alt={`${pr.name} project mockup`} fill sizes="(min-width:1024px) 640px, 85vw" decoding="async" />
+                  <Image src={pr.img} alt={`${pr.name} project mockup`} fill sizes="(min-width:1024px) 640px, 85vw" decoding="async" unoptimized />
                 </Link>
                 <div className="hs-pc-body">
                   <h3>

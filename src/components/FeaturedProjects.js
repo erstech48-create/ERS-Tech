@@ -102,35 +102,6 @@ function FeaturedProjects({ initialProjects = [] }) {
           }
         );
 
-        const wrappers = gridContainerRef.current.querySelectorAll(".portfolio-img-wrapper");
-        const images = gridContainerRef.current.querySelectorAll(".portfolio-image");
-
-        if (wrappers.length) {
-          gsap.fromTo(
-            wrappers,
-            { clipPath: "inset(8% round 12px)" },
-            {
-              clipPath: "inset(0% round 12px)",
-              duration: 0.8,
-              stagger: 0.06,
-              ease: "power3.out",
-            }
-          );
-        }
-
-        if (images.length) {
-          gsap.fromTo(
-            images,
-            { scale: 1.08 },
-            {
-              scale: 1,
-              duration: 0.8,
-              stagger: 0.06,
-              ease: "power3.out",
-            }
-          );
-        }
-
         setTimeout(() => {
           ScrollTrigger.refresh();
         }, 100);
@@ -200,12 +171,13 @@ function FeaturedProjects({ initialProjects = [] }) {
                   lg={4}
                   className="portfolio-card-item"
                 >
-                  <Box className="portfolio-img-wrapper block w-full sm:w-[90%] h-[240px] sm:h-[250px] mb-5 mx-auto portfolio-container rounded-[15px] relative">
+                  <Box className="portfolio-img-wrapper block w-full sm:w-[90%] aspect-[4/3] mb-5 mx-auto portfolio-container rounded-[15px] relative bg-white">
                     <Image
                       width={1000}
-                      height={1000}
+                      height={750}
                       src={item.imageUrl}
-                      className="w-full h-full rounded-[15px] object-cover portfolio-image"
+                      unoptimized
+                      className="w-full h-full rounded-[15px] object-contain portfolio-image"
                       alt={item.name}
                     />
                     <div className="overlay">
