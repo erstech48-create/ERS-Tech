@@ -12,6 +12,7 @@ import {
   WhatsappShareButton,
   WhatsappIcon,
 } from "next-share";
+import Link from "next/link";
 import Head from "@/corelayout/Head/index";
 import NextHead from "next/head";
 import { IoMdArrowBack } from "react-icons/io";
@@ -150,30 +151,45 @@ function SingleBlog({ post }) {
         </WhatsappShareButton>
       </div>
 
-      <div
-        className="4xl:!container xxxl:!container xxl:!container xl:!container lg:!container md:!container sm:max-w-full xsm:max-w-full xxs:max-w-full xxxs:max-w-full blog-hero-bg relative"
-        style={
-          post.image
-            ? { backgroundImage: `url(${post.image})` }
-            : { backgroundColor: "#115DCE" }
-        }
-      >
-        <div className="flex flex-col items-center justify-center h-full px-6 max-w-4xl mx-auto text-center">
+      <section className="ers-hero">
+        <div className="ers-gridfade" aria-hidden="true" />
+        <div
+          className="ers-orb ers-orb--cyan"
+          style={{ right: "-10%", top: "-20%", width: "48vw", height: "48vw", maxWidth: 620, maxHeight: 620 }}
+          aria-hidden="true"
+        />
+        <div className="ers-container relative z-[1] text-center flex flex-col items-center">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center justify-center gap-2 text-[13px] text-ers-muted-dark mb-5"
+          >
+            <Link href="/blogs" className="hover:text-white transition-colors">
+              Blogs
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span className="text-white/90 font-medium line-clamp-1 max-w-[320px] sm:max-w-[520px]">
+              {post.title}
+            </span>
+          </nav>
+
           <SplitHeading
             as="h1"
-            className="md:text-[45px] text-[32px] text-center font-poppins font-[600] leading-normal tracking-[-0.18px] text-white"
+            triggerOnScroll={false}
+            stagger={0.06}
+            className="ers-h1 text-white max-w-[900px] mx-auto !text-[clamp(28px,4.5vw,48px)]"
           >
             {post.title}
           </SplitHeading>
+
           {post.date && (
-            <Reveal direction="up" distance={15} delay={0.3}>
-              <p className="text-white/80 font-poppins text-sm mt-3">
+            <Reveal direction="up" distance={15} delay={0.25}>
+              <p className="text-ers-muted-dark text-sm font-medium mt-4">
                 {formatLongDate(post.date)}
               </p>
             </Reveal>
           )}
         </div>
-      </div>
+      </section>
 
       <div ref={articleRef} className="container relative lg:px-0 px-4">
         <div className="grid place-content-center gap-6 md:px-12 max-w-4xl mx-auto">

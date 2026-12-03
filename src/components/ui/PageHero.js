@@ -38,6 +38,7 @@ export default function PageHero({
   img,
   imgAlt,
   width,
+  visual,
   children,
   actions,
   hideMobileImage = false,
@@ -136,10 +137,12 @@ export default function PageHero({
   const visualWidthStyle =
     width && width !== "" ? { width, maxWidth: "100%" } : undefined;
 
+  const hasVisual = Boolean(img || visual);
+
   return (
     <section
       ref={rootRef}
-      className={`ers-hero ${img ? "ers-hero--split" : ""}`}
+      className={`ers-hero ${hasVisual ? "ers-hero--split" : ""}`}
     >
       <div className="ers-gridfade" aria-hidden="true" />
       <div
@@ -151,10 +154,10 @@ export default function PageHero({
       <div className="ers-container relative z-[1]">
         <div
           className={`grid grid-cols-1 ${
-            img ? "lg:grid-cols-12 lg:items-center gap-10 lg:gap-12" : ""
+            hasVisual ? "lg:grid-cols-12 lg:items-center gap-10 lg:gap-12" : ""
           }`}
         >
-          <div className={img ? "lg:col-span-7" : "max-w-[780px]"}>
+          <div className={hasVisual ? "lg:col-span-7" : "max-w-[780px]"}>
             {btnText && <div className="ers-pill ers-hero-pill">{btnText}</div>}
 
             {Mainheading && (
@@ -188,7 +191,7 @@ export default function PageHero({
             {children && <div className="ers-hero-sub mt-7">{children}</div>}
           </div>
 
-          {img && (
+          {hasVisual && (
             <div
               className={`lg:col-span-5 ${
                 hideMobileImage ? "hidden md:block" : "block"
@@ -199,21 +202,25 @@ export default function PageHero({
                 className="ers-hero-visual mx-auto w-full max-w-[520px] lg:max-w-none"
               >
                 <div className="ers-hero-visual-glow" aria-hidden="true" />
-                <div className="relative z-[1] flex items-center justify-center overflow-hidden rounded-[14px]">
-                  <Image
-                    src={img}
-                    alt={
-                      imgAlt ||
-                      (btnText
-                        ? `${btnText} banner illustration`
-                        : "ERS TECH illustration")
-                    }
-                    priority
-                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 520px, 460px"
-                    style={visualWidthStyle}
-                    className="w-full h-auto max-h-[380px] object-contain"
-                  />
-                </div>
+                {visual ? (
+                  <div className="relative z-[1]">{visual}</div>
+                ) : (
+                  <div className="relative z-[1] flex items-center justify-center overflow-hidden rounded-[14px]">
+                    <Image
+                      src={img}
+                      alt={
+                        imgAlt ||
+                        (btnText
+                          ? `${btnText} banner illustration`
+                          : "ERS TECH illustration")
+                      }
+                      priority
+                      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 520px, 460px"
+                      style={visualWidthStyle}
+                      className="w-full h-auto max-h-[380px] object-contain"
+                    />
+                  </div>
+                )}
               </div>
             </div>
           )}

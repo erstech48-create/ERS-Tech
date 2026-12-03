@@ -1,7 +1,7 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import Head from "../../corelayout/Head/index";
-import AboutHero from "../../components/About-Hero ";
+import AboutHero from "../../components/AboutHero";
 import OurStats from "../../components/OurStats";
 import HowWeDo from "../../components/HowWeDo";
 import Team from "../../components/Team";
