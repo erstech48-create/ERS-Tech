@@ -24,7 +24,7 @@ function index({ initialStack = null, allStacks = null }) {
           { name: "Services" },
         ]}
       />
-      <div className="w-full max-w-[1920px] mx-auto">
+      <div className="w-full">
         <ServicesHero
           btnText={"Services"}
           Mainheading={"Our Expertise in  <br /> Software Development"}
@@ -39,15 +39,11 @@ function index({ initialStack = null, allStacks = null }) {
           page={"services"}
         />
         <OurStack initialStack={initialStack} allStacks={allStacks} />
-        <div className="mb-20">
-          <Projects
-            title={{ titleOne: "Featured", titleTwo: "Projects" }}
-            page={"Services"}
-          />
-        </div>
-        <div className="mb-10">
-          <RequestQueryForm />
-        </div>
+        <Projects
+          title={{ titleOne: "Featured", titleTwo: "Projects" }}
+          page={"Services"}
+        />
+        <RequestQueryForm />
       </div>
     </>
   );

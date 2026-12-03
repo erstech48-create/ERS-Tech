@@ -1,10 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Box, Typography, Grid } from "@mui/material";
 import Image from "next/image";
 import defaultStackData from "../../public/stackdata.json";
-import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
-import SplitHeading from "@/components/motion/SplitHeading";
-import SlidingUnderlineTabs from "@/components/motion/SlidingUnderlineTabs";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 const TABS = [
   { key: "web-dev", label: "Web Development" },
@@ -29,6 +27,7 @@ function OurStack({ initialStack = null, allStacks = null }) {
   const [activeCategory, setActiveCategory] = useState("web-dev");
   const [isFading, setIsFading] = useState(false);
   const gridContainerRef = useRef(null);
+  const tabsRef = useRef(null);
 
   const handleTabChange = (category) => {
     if (category === selected) return;
@@ -37,7 +36,18 @@ function OurStack({ initialStack = null, allStacks = null }) {
     setTimeout(() => {
       setActiveCategory(category);
       setIsFading(false);
-    }, 150);
+    }, 140);
+
+    if (tabsRef.current && window.innerWidth < 768) {
+      const btn = tabsRef.current.querySelector(`[data-tab-key="${category}"]`);
+      if (btn) {
+        btn.scrollIntoView({
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+          inline: "center",
+          block: "nearest",
+        });
+      }
+    }
   };
 
   const currentUrls =
@@ -45,10 +55,6 @@ function OurStack({ initialStack = null, allStacks = null }) {
     (activeCategory === "web-dev" && initialStack?.imageUrls) ||
     [];
 
-  const firstRow = currentUrls.slice(0, 5);
-  const secondRow = currentUrls.slice(5);
-
-  // Stagger in logos on mount and when activeCategory changes
   useEffect(() => {
     if (prefersReducedMotion() || !gridContainerRef.current) return;
 
@@ -57,16 +63,17 @@ function OurStack({ initialStack = null, allStacks = null }) {
       if (items.length) {
         gsap.fromTo(
           items,
-          { opacity: 0, scale: 0.85 },
+          { opacity: 0, y: 18, scale: 0.96 },
           {
             opacity: 1,
+            y: 0,
             scale: 1,
             duration: 0.5,
             stagger: 0.04,
-            ease: "back.out(1.5)",
+            ease: "power3.out",
             scrollTrigger: {
               trigger: gridContainerRef.current,
-              start: "top 85%",
+              start: "top 86%",
               once: true,
             },
           }
@@ -78,92 +85,65 @@ function OurStack({ initialStack = null, allStacks = null }) {
   }, [activeCategory]);
 
   return (
-    <Box className="mb-[5rem] overflow-hidden">
-      <Box className="block text-center m-auto mb-8">
-        <Typography
-          className="capitalize !text-3xl !font-[600] text-center font-poppins"
-          variant="h2"
-          component={"h2"}
-          gutterBottom
-        >
-          <SplitHeading as="span">Our </SplitHeading>
-          <span className="text-ersPrimary">
-            <SplitHeading as="span">Stacks</SplitHeading>
-          </span>
-        </Typography>
-      </Box>
-
-      <Box className="w-[94%] sm:w-[90%] lg:w-[80%] max-w-[100%] m-auto">
-        {/* Animated Sliding Underline Tabs */}
-        <SlidingUnderlineTabs
-          tabs={TABS}
-          activeKey={selected}
-          onChange={handleTabChange}
-          className="mb-8 md:mb-12"
+    <section className="ers-section ers-section--light">
+      <div className="ers-container">
+        <SectionHeader
+          eyebrow="Tech Stack"
+          title="Our Stacks"
+          highlight="Stacks"
         />
 
-        {/* Stable container with min-height and smooth fade transition */}
-        <div ref={gridContainerRef} className="min-h-[260px] flex flex-col justify-center">
+        {/* Pill segmented control (horizontally scrollable on mobile with snap) */}
+        <div className="flex justify-center mb-10">
           <div
-            className={`transition-all duration-300 ease-in-out ${
-              isFading
-                ? "opacity-0 translate-y-1 scale-[0.98]"
-                : "opacity-100 translate-y-0 scale-100"
-            }`}
+            ref={tabsRef}
+            role="tablist"
+            aria-label="Technology stack categories"
+            className="ers-tabs-bar bg-white"
           >
-            <Grid container spacing={3} justifyContent="center" alignItems="center">
-              {firstRow.map((url, i) => (
-                <Grid
-                  key={`${activeCategory}-${url}-${i}`}
-                  item
-                  xs={6}
-                  sm={6}
-                  md={2.4}
-                  lg={2.4}
-                  className="flex items-center justify-center stack-logo-item"
+            {TABS.map((tab) => {
+              const isActive = selected === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  data-tab-key={tab.key}
+                  aria-selected={isActive}
+                  onClick={() => handleTabChange(tab.key)}
+                  className={`ers-tab-pill ${isActive ? "ers-tab-pill--active" : ""}`}
                 >
-                  <div className="flex items-center justify-center transition-transform duration-200 hover:-translate-y-1 cursor-pointer">
-                    <Image
-                      src={url}
-                      width={120}
-                      height={120}
-                      className="stack-icons"
-                      alt="Technology stack logo"
-                    />
-                  </div>
-                </Grid>
-              ))}
-
-              {secondRow.length > 0 && (
-                <Grid container item xs={12} justifyContent="center" spacing={3}>
-                  {secondRow.map((url, i) => (
-                    <Grid
-                      key={`${activeCategory}-row2-${url}-${i}`}
-                      item
-                      xs={6}
-                      sm={6}
-                      md={2}
-                      lg={2}
-                      className="flex items-center justify-center stack-logo-item"
-                    >
-                      <div className="flex items-center justify-center transition-transform duration-200 hover:-translate-y-1 cursor-pointer">
-                        <Image
-                          src={url}
-                          width={120}
-                          height={120}
-                          className="stack-icons"
-                          alt="Technology stack logo"
-                        />
-                      </div>
-                    </Grid>
-                  ))}
-                </Grid>
-              )}
-            </Grid>
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
         </div>
-      </Box>
-    </Box>
+
+        <div ref={gridContainerRef}>
+          <div
+            className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 transition-opacity duration-200 ${
+              isFading ? "opacity-0" : "opacity-100"
+            }`}
+          >
+            {currentUrls.map((url, i) => (
+              <div
+                key={`${activeCategory}-${url}-${i}`}
+                className="stack-logo-item ers-card ers-card--hover h-[108px] px-5 py-4 flex items-center justify-center"
+              >
+                <Image
+                  src={url}
+                  width={120}
+                  height={72}
+                  className="max-h-[54px] w-auto object-contain"
+                  alt="Technology stack logo"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
