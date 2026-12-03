@@ -1,23 +1,21 @@
 import React, { useEffect, useRef } from "react";
-import { Box, ListItem, Typography, List } from "@mui/material";
+import Image from "next/image";
 import Meeting from "@/../public/assets/images/Meeting.png";
 import desing from "@/../public/assets/images/desing.png";
 import develop from "@/../public/assets/images/develop.png";
 import test from "@/../public/assets/images/test.png";
 import review from "@/../public/assets/images/review.png";
 import live from "@/../public/assets/images/live.png";
-import { isIphone } from "../utils/DetectDevice";
-import Image from "next/image";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
-import Reveal from "@/components/motion/Reveal";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 const steps = [
-  { img: Meeting, step: "step 1", title: "Discovery" },
-  { img: desing, step: "step 2", title: "Design" },
-  { img: develop, step: "step 3", title: "Develop" },
-  { img: test, step: "step 4", title: "Test" },
-  { img: review, step: "step 5", title: "Review" },
-  { img: live, step: "step 6", title: "Launch" },
+  { img: Meeting, step: "Step 1", num: "01", title: "Discovery" },
+  { img: desing, step: "Step 2", num: "02", title: "Design" },
+  { img: develop, step: "Step 3", num: "03", title: "Develop" },
+  { img: test, step: "Step 4", num: "04", title: "Test" },
+  { img: review, step: "Step 5", num: "05", title: "Review" },
+  { img: live, step: "Step 6", num: "06", title: "Launch" },
 ];
 
 function HowWeDo() {
@@ -28,79 +26,62 @@ function HowWeDo() {
 
     const mm = gsap.matchMedia();
 
-    // Desktop: Section-scoped scrub without pin (start 'top 70%', end 'bottom 45%', scrub .8)
     mm.add("(min-width: 1024px)", () => {
-      const circles = rootRef.current.querySelectorAll(".how-circle-item");
-      const connectorPaths = rootRef.current.querySelectorAll(".how-connector-path");
-      const progressFill = rootRef.current.querySelector(".how-progress-fill");
-      const labels = rootRef.current.querySelectorAll(".how-label-item");
+      const cards = rootRef.current.querySelectorAll(".how-desktop-card");
+      const line = rootRef.current.querySelector(".how-desktop-line");
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: "top 70%",
-          end: "bottom 45%",
-          scrub: 0.8,
-        },
-      });
-
-      // Fill progress bar from left to right
-      if (progressFill) {
-        tl.fromTo(
-          progressFill,
-          { scaleX: 0, transformOrigin: "left center" },
-          { scaleX: 1, ease: "none", duration: 1 },
-          0
-        );
-      }
-
-      // Draw connector wave paths
-      if (connectorPaths.length) {
-        tl.fromTo(
-          connectorPaths,
-          { strokeDashoffset: 300 },
-          { strokeDashoffset: 0, ease: "none", stagger: 0.15, duration: 0.9 },
-          0
-        );
-      }
-
-      // Activate circles in sequence: scale .85->1, gradient ring opacity
-      circles.forEach((circle, i) => {
-        tl.fromTo(
-          circle,
-          { scale: 0.85, opacity: 0.4 },
-          { scale: 1, opacity: 1, ease: "power2.out", duration: 0.2 },
-          i * 0.16
-        );
-      });
-
-      // Labels fade up
-      if (labels.length) {
-        tl.fromTo(
-          labels,
-          { opacity: 0.3, y: 10 },
-          { opacity: 1, y: 0, ease: "power2.out", stagger: 0.14, duration: 0.3 },
-          0.1
-        );
-      }
-    });
-
-    // Mobile / Tablet (< 1024px): Simple staggered reveal
-    mm.add("(max-width: 1023px)", () => {
-      const items = rootRef.current.querySelectorAll(".how-step-col");
-      if (items.length) {
+      if (line) {
         gsap.fromTo(
-          items,
-          { opacity: 0, y: 25 },
+          line,
+          { scaleX: 0, transformOrigin: "left center" },
+          {
+            scaleX: 1,
+            duration: 0.9,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: rootRef.current,
+              start: "top 78%",
+              once: true,
+            },
+          }
+        );
+      }
+
+      if (cards.length) {
+        gsap.fromTo(
+          cards,
+          { opacity: 0, y: 24 },
           {
             opacity: 1,
             y: 0,
             duration: 0.6,
-            stagger: 0.08,
+            stagger: 0.06,
             ease: "power3.out",
             scrollTrigger: {
               trigger: rootRef.current,
-              start: "top 80%",
+              start: "top 78%",
+              once: true,
+            },
+          }
+        );
+      }
+    });
+
+    mm.add("(max-width: 1023px)", () => {
+      const items = rootRef.current.querySelectorAll(".how-mobile-step");
+      if (items.length) {
+        gsap.fromTo(
+          items,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.06,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: rootRef.current,
+              start: "top 82%",
               once: true,
             },
           }
@@ -112,129 +93,101 @@ function HowWeDo() {
   }, []);
 
   return (
-    <>
-      <Box
-        ref={rootRef}
-        className="xl:!container lg:!container md:!container sm:max-w-full xsm:max-w-full xxs:max-w-full xxxs:max-w-full relative !mb-[5rem] overflow-hidden"
-      >
-        <Box className="block text-center py-6">
-          <Reveal direction="up" distance={25}>
-            <Typography
-              className="capitalize !text-3xl !font-[600] font-poppins !leading-[140%] !tracking-[-0.16px] text-center"
-              variant="h2"
-              component={"h2"}
-              gutterBottom
-            >
-              How We <span className="text-ersPrimary">Work</span>
-            </Typography>
-          </Reveal>
-        </Box>
+    <section ref={rootRef} className="ers-section ers-section--light">
+      <div className="ers-container">
+        <SectionHeader
+          eyebrow="Our Process"
+          title="How We Work"
+          highlight="Work"
+        />
 
-        {/* Desktop >= 1024px: 6-step horizontal wave timeline */}
-        <Box className="hidden lg:block w-[90%] max-w-[1200px] mx-auto mt-5 pt-5 relative how-we-do-box">
-          {/* Connector Paths Layer (Desktop only) */}
-          <div className="hidden lg:block absolute top-[60px] left-[60px] right-[60px] h-[40px] pointer-events-none z-0">
-            <svg className="w-full h-full" viewBox="0 0 1000 40" fill="none">
-              <path
-                className="how-connector-path"
-                d="M 60 20 Q 250 -10 500 20 T 940 20"
+        {/* Desktop >= 1024px: 6-step row with brand-gradient dashed connector */}
+        <div className="hidden lg:block relative">
+          <div
+            className="how-desktop-line absolute left-[8%] right-[8%] top-[56px] h-[2px] pointer-events-none"
+            aria-hidden="true"
+          >
+            <svg className="w-full h-[6px] -top-[2px] relative" preserveAspectRatio="none" viewBox="0 0 1000 6" fill="none">
+              <line
+                x1="0"
+                y1="3"
+                x2="1000"
+                y2="3"
                 stroke="url(#howWeDoGrad)"
                 strokeWidth="2.5"
-                strokeDasharray="300"
-                strokeDashoffset="0"
+                strokeDasharray="8 8"
+                strokeLinecap="round"
               />
               <defs>
                 <linearGradient id="howWeDoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#28B8EF" />
-                  <stop offset="100%" stopColor="#115BD0" />
+                  <stop offset="0%" stopColor="#2e66f6" />
+                  <stop offset="100%" stopColor="#26afed" />
                 </linearGradient>
               </defs>
             </svg>
           </div>
 
-          {/* 6 Circles Row */}
-          <List className="flex items-center justify-between relative w-full z-[1]">
-            {steps.map((st, i) => (
-              <ListItem key={i} className="!justify-center how-step-col !p-0">
-                <Box className="how-circle-item bg-[#F6F6F4] w-[110px] h-[110px] xl:w-[120px] xl:h-[120px] flex justify-center items-center rounded-full transition-transform duration-300">
-                  <Box className="bg-gradient-to-r from-[#28B8EF] to-[#115BD0] w-[90px] h-[90px] xl:w-[100px] xl:h-[100px] flex justify-center items-center rounded-full shadow-md">
-                    <Image src={st.img} className="w-[50px] object-cover" alt={st.title} />
-                  </Box>
-                </Box>
-              </ListItem>
-            ))}
-          </List>
-
-          {/* Step Pill Bar with Fill Animation */}
-          <div className="relative w-full !mt-[1.2rem] rounded-full overflow-hidden bg-gray-200 h-[36px] flex items-center">
-            {/* The animated fill element */}
-            <div
-              className="how-progress-fill absolute inset-0 bg-gradient-to-r from-[#4CADEA] to-[#115AD0] rounded-full z-0"
-              style={{ transformOrigin: "left center" }}
-            />
-            <div className="relative z-10 w-full grid grid-cols-6 text-center">
-              {steps.map((st, i) => (
-                <div key={i} className="flex justify-center items-center">
-                  <Typography
-                    variant="overline"
-                    className="capitalize !text-xs xl:!text-sm !font-[600] font-poppins text-white"
-                  >
-                    {st.step}
-                  </Typography>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Labels Row */}
-          <div className="w-full grid grid-cols-6 text-center !mt-[1rem]">
-            {steps.map((st, i) => (
-              <div key={i} className="how-label-item flex flex-col items-center">
-                <Typography
-                  variant="h6"
-                  component="h3"
-                  className={
-                    isIphone()
-                      ? "!text-xs xl:!text-sm !font-[500] font-poppins uppercase text-gray-800"
-                      : "!text-sm xl:!text-base !font-[500] font-poppins uppercase text-gray-800"
-                  }
-                >
-                  {st.title}
-                </Typography>
-                <span className="gradient-b-border mt-1"></span>
-              </div>
-            ))}
-          </div>
-        </Box>
-
-        {/* Mobile & Tablet < 1024px: clean readable step grid */}
-        <div className="lg:hidden w-[92%] max-w-[760px] mx-auto mt-4 grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5">
-          {steps.map((st, i) => (
-            <div
-              key={i}
-              className="how-step-col bg-white border border-[#C1ECFB] rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center shadow-sm"
-            >
-              <div className="bg-[#F6F6F4] w-[76px] h-[76px] flex justify-center items-center rounded-full mb-3">
-                <div className="bg-gradient-to-r from-[#28B8EF] to-[#115BD0] w-[62px] h-[62px] flex justify-center items-center rounded-full shadow-md">
-                  <Image src={st.img} className="w-[32px] h-[32px] object-contain" alt={st.title} />
-                </div>
-              </div>
-              <span className="inline-block px-3 py-0.5 rounded-full bg-gradient-to-r from-[#4CADEA] to-[#115AD0] text-white text-[11px] font-semibold font-poppins capitalize mb-2">
-                {st.step}
-              </span>
-              <Typography
-                variant="h6"
-                component="h3"
-                className="!text-sm sm:!text-base !font-[600] font-poppins uppercase text-gray-800"
+          <ol className="grid grid-cols-6 gap-4 relative z-[1]">
+            {steps.map((st) => (
+              <li
+                key={st.num}
+                className="how-desktop-card ers-card ers-card--hover p-5 flex flex-col items-center text-center"
               >
-                {st.title}
-              </Typography>
-              <span className="gradient-b-border mt-2"></span>
-            </div>
-          ))}
+                <div className="ers-icon-tile ers-icon-tile--lg mb-4">
+                  <Image
+                    src={st.img}
+                    width={28}
+                    height={28}
+                    className="object-contain"
+                    alt={st.title}
+                  />
+                </div>
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-ers-blue">
+                  {st.step}
+                </span>
+                <h3 className="ers-h3 text-ers-ink mt-1.5">{st.title}</h3>
+                <span className="mt-3 h-[3px] w-10 rounded-full bg-ers-grad" />
+              </li>
+            ))}
+          </ol>
         </div>
-      </Box>
-    </>
+
+        {/* Mobile & Tablet < 1024px: vertical timeline with left line and numbered dots */}
+        <ol className="lg:hidden relative max-w-[640px] mx-auto pl-11 space-y-4">
+          <span
+            aria-hidden="true"
+            className="absolute left-[18px] top-4 bottom-4 w-[2px] bg-gradient-to-b from-ers-blue to-ers-cyan rounded-full"
+          />
+          {steps.map((st) => (
+            <li key={st.num} className="how-mobile-step relative">
+              <span
+                aria-hidden="true"
+                className="absolute -left-11 top-5 w-9 h-9 rounded-full bg-ers-grad text-white text-xs font-bold flex items-center justify-center shadow-[0_6px_18px_rgba(46,102,246,0.28)] ring-4 ring-ers-light"
+              >
+                {st.num}
+              </span>
+              <div className="ers-card p-4 sm:p-5 flex items-center gap-4">
+                <div className="ers-icon-tile">
+                  <Image
+                    src={st.img}
+                    width={24}
+                    height={24}
+                    className="object-contain"
+                    alt={st.title}
+                  />
+                </div>
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-ers-blue">
+                    {st.step}
+                  </span>
+                  <h3 className="ers-h3 text-ers-ink mt-0.5">{st.title}</h3>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }
 

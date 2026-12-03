@@ -96,12 +96,10 @@ function page() {
         ]}
         extraJsonLd={faqSchema}
       />
-      <div className="w-full max-w-[1920px] mx-auto">
+      <div className="w-full">
         <AboutHero />
         <OurStats />
-        <div className="mx-auto w-[1263px] max-w-full">
-          <HowWeDo />
-        </div>
+        <HowWeDo />
         {/* <Team /> */}
         <WhyChooseUs />
         <TrustedBy />
