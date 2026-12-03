@@ -3,7 +3,7 @@
     "id": 1,
     "name": "Wise1HRM Web",
     "category": "web app",
-    "imageUrl": "/assets/projects/Mockups/hrm.webp",
+    "imageUrl": "/assets/projects/Mockups/wise1ne-portfolio.png",
     "url": "https://app.wise1ne.com",
     "techStack": {
       "frontend": "React.js",
@@ -15,7 +15,7 @@
     "id": 2,
     "name": "FocusMonk Web",
     "category": "web app",
-    "imageUrl": "/assets/projects/Mockups/fm.webp",
+    "imageUrl": "/assets/projects/Mockups/focusmonk-portfolio.png",
     "url": "https://focusmonk.app",
     "techStack": {
       "frontend": "React.js",
@@ -27,7 +27,7 @@
     "id": 3,
     "name": "Aconomy Web",
     "category": "web app ,blockchain",
-    "imageUrl": "/assets/projects/Mockups/aconomy.webp",
+    "imageUrl": "/assets/projects/Mockups/aconomy-portfolio.png",
     "url": "https://aconomy.com",
     "techStack": {
       "frontend": "Next.js",
@@ -39,7 +39,7 @@
     "id": 4,
     "name": "BlackCardCoin",
     "category": "web app",
-    "imageUrl": "/assets/projects/Mockups/bccoin.webp",
+    "imageUrl": "/assets/projects/Mockups/bccoin-portfolio.png",
     "url": "https://blackcardcoin.com",
     "techStack": {
       "frontend": "Next.js",
@@ -51,7 +51,7 @@
     "id": 5,
     "name": "QuikiPay",
     "category": "web app ,blockchain",
-    "imageUrl": "/assets/projects/Mockups/quikipay.webp",
+    "imageUrl": "/assets/projects/Mockups/quikipay-portfolio.jpg",
     "url": "https://dev.quikipay.com",
     "techStack": {
       "frontend": "React",
@@ -63,7 +63,7 @@
     "id": 6,
     "name": "Salharo",
     "category": "web app",
-    "imageUrl": "/assets/projects/Mockups/salharo.webp",
+    "imageUrl": "/assets/projects/Mockups/salharo-portfolio.png",
     "url": "https://salharo.us",
     "techStack": {
       "frontend": "Next.js",
@@ -99,7 +99,7 @@
     "id": 9,
     "name": "LiftSplit",
     "category": "mob app",
-    "imageUrl": "/assets/projects/Mockups/liftsplit-app.webp",
+    "imageUrl": "/assets/projects/Mockups/liftsplit-portfolio.png",
     "url": "https://liftsplit.com",
     "techStack": {
       "frontend": "Android & iOS",
@@ -147,7 +147,7 @@
     "id": 13,
     "name": "Card Access",
     "category": "web app ,blockchain",
-    "imageUrl": "/assets/projects/Mockups/card-access.webp",
+    "imageUrl": "/assets/projects/Mockups/card-access-portfolio.png",
     "url": "/portfolio/card-access",
     "techStack": {
       "frontend": "React.js",
@@ -159,7 +159,7 @@
     "id": 15,
     "name": "FocusMonk Desktop",
     "category": "software",
-    "imageUrl": "/assets/projects/Mockups/fm.webp",
+    "imageUrl": "/assets/projects/Mockups/focusmonk-portfolio.png",
     "url": "https://focusmonk.co",
     "techStack": {
       "frontend": "Electron.js",
@@ -171,7 +171,7 @@
     "id": 16,
     "name": "A-Bot",
     "category": "web app ,blockchain",
-    "imageUrl": "/assets/projects/Mockups/a-bot.webp",
+    "imageUrl": "/assets/projects/Mockups/a-bot-portfolio.png",
     "url": "https://t.me/vymopay_bot",
     "techStack": {
       "frontend": "Next.js",
@@ -183,7 +183,7 @@
     "id": 17,
     "name": "Koker",
     "category": "web app ,blockchain",
-    "imageUrl": "/assets/projects/Mockups/KOKER.jpg",
+    "imageUrl": "/assets/projects/Mockups/koker-portfolio.jpg",
     "url": "/portfolio/koker",
     "techStack": {
       "frontend": "React.js",

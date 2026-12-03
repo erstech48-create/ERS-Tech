@@ -1035,26 +1035,29 @@ button {
 .projects-bg-img {
   background: linear-gradient(
       to right,
-      rgba(41, 188, 241, 0.8),
-      rgba(14, 77, 194, 0.8)
+      rgba(41, 188, 241, 0.85),
+      rgba(14, 77, 194, 0.88)
     ),
     url("/assets/images/project-bg.webp");
   background-repeat: no-repeat;
-  background-position: center bottom;
+  background-position: center center;
   background-size: cover;
   width: 100%;
-  min-height: 760px;
-  height: 760px;
+  height: auto;
+  min-height: 0;
 }
 
 .projects-bg-img .swiper-wrapper {
   display: flex !important;
   flex-direction: row !important;
+  align-items: stretch !important;
   box-sizing: border-box;
 }
 
 .projects-bg-img .swiper-slide {
   flex-shrink: 0 !important;
+  height: auto !important;
+  display: flex !important;
 }
 
 .position-setting {
@@ -1886,11 +1889,7 @@ button {
 }
 
 .portfolio-container:hover .portfolio-image {
-  -webkit-transform: scale(1.25);
-  -moz-transform: scale(1.25);
-  -ms-transform: scale(1.25);
-  -o-transform: scale(1.25);
-  transform: scale(1.25);
+  transform: none;
 }
 
 .overlay {
