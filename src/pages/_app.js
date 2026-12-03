@@ -1,4 +1,5 @@
 import "@/styles/globals.css";
+import "@/styles/ers-ui.css";
 import "@/styles/motion.css";
 import "@/styles/scroll-story.css";
 import "@/styles/scroll-story-mobile.css";
