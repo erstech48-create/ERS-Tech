@@ -190,5 +190,41 @@
       "backend": "Node.js",
       "database": "MongoDB"
     }
+  },
+  {
+    "id": 18,
+    "name": "FieldRoute",
+    "category": "mob app,web app",
+    "imageUrl": "/assets/case-studies/fieldroute/hero.webp",
+    "url": "/portfolio/fieldroute",
+    "techStack": {
+      "frontend": "HTML & CSS",
+      "backend": "JavaScript",
+      "database": "Browser storage"
+    }
+  },
+  {
+    "id": 19,
+    "name": "FlowDesk",
+    "category": "web app",
+    "imageUrl": "/assets/case-studies/flowdesk/hero.webp",
+    "url": "/portfolio/flowdesk",
+    "techStack": {
+      "frontend": "HTML & CSS",
+      "backend": "JavaScript",
+      "database": "Browser storage"
+    }
+  },
+  {
+    "id": 20,
+    "name": "CommerceBridge AI",
+    "category": "web app",
+    "imageUrl": "/assets/case-studies/commercebridge-ai/hero.webp",
+    "url": "/portfolio/commercebridge-ai",
+    "techStack": {
+      "frontend": "HTML & CSS",
+      "backend": "JavaScript",
+      "database": "Browser storage"
+    }
   }
 ]

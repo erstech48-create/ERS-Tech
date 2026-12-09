@@ -1,4 +1,4 @@
-// Case study content for all 5 projects (Aconomy, Salharo, Wise1ne, FocusMonk, BCCoin)
+// Case study content for the ERS TECH portfolio
 // Unified Section/Block Schema:
 //   section = { id, title, layout?, verify?, blocks: [...], cards?: [...], stats?: [...], image?: { src, alt } }
 //   layout: "text" (default) | "cards" | "stats" | "tools"
@@ -1947,6 +1947,374 @@ export const cardAccess = {
   cta: { title: "Have a Project? Let’s Discuss!", href: "/services#contact" },
 };
 
+// ---------------------------------------------------------------- PROTOTYPES
+export const fieldRoute = {
+  slug: "fieldroute",
+  name: "FieldRoute",
+  seoTitle: "FieldRoute Case Study: Offline-first field service | ERS TECH",
+  seoDescription: "A mobile-first prototype that lets technicians work through an inspection when connectivity drops, then shows how the visit would sync.",
+  ogImage: "/assets/case-studies/fieldroute/hero.webp",
+  hero: {
+    h1: "FieldRoute: Offline-first field service",
+    kicker: "INTERACTIVE PROTOTYPE",
+    title: "Offline-first field service",
+    subtitle: "A mobile-first prototype that lets technicians work through an inspection when connectivity drops, then shows how the visit would sync.",
+    image: {
+      src: "/assets/case-studies/fieldroute/hero.webp",
+      alt: "FieldRoute prototype showing assigned work orders on a mobile screen"
+    }
+  },
+  theme: {
+    accent: "#1d62bf"
+  },
+  sections: [
+    {
+      id: "overview",
+      title: "Overview",
+      blocks: [
+        {
+          type: "p",
+          text: "A technician’s job does not stop when a site loses reception. FieldRoute brings the work order, inspection checklist and visit evidence into one mobile-first flow. Dispatchers can see which sample visits are complete and which are waiting to sync."
+        }
+      ]
+    },
+    {
+      id: "challenge",
+      title: "The Challenge",
+      layout: "cards",
+      cards: [
+        {
+          title: "Interrupted visits",
+          text: "Technicians need the job details and checklist at the work site, even if coverage is unreliable."
+        },
+        {
+          title: "Work left undocumented",
+          text: "Notes, photos and sign-off are easier to track when they stay with the work order."
+        },
+        {
+          title: "Unclear sync status",
+          text: "A finished inspection and a record that has reached the office are two different states."
+        }
+      ],
+      blocks: []
+    },
+    {
+      id: "solution",
+      title: "The Solution",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            {
+              label: "Work orders",
+              text: "Open an assigned job and review its instructions and current status."
+            },
+            {
+              label: "Inspection checklist",
+              text: "Record checklist progress and notes in the browser while the demo is set to offline."
+            },
+            {
+              label: "Visit evidence",
+              text: "Preview photo and sign-off capture alongside a simulated location check-in."
+            }
+          ]
+        }
+      ],
+      image: {
+        src: "/assets/case-studies/fieldroute/offline-inspection.webp",
+        alt: "FieldRoute mobile inspection workflow in offline mode"
+      }
+    },
+    {
+      id: "walkthrough",
+      title: "Demo Walkthrough",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            {
+              label: "Open the work order",
+              text: "Select an assigned visit and review the inspection requirements."
+            },
+            {
+              label: "Work offline",
+              text: "Switch the demo offline, complete the checklist and save the visit to the queue."
+            },
+            {
+              label: "Reconnect and sync",
+              text: "Switch the demo online and run simulated sync to see the queued item update."
+            }
+          ]
+        }
+      ],
+      image: {
+        src: "/assets/case-studies/fieldroute/sync-queue.webp",
+        alt: "FieldRoute dispatch dashboard showing sample visit and sync records"
+      }
+    },
+    {
+      id: "prototype-scope",
+      title: "What the Prototype Demonstrates",
+      blocks: [
+        {
+          type: "p",
+          text: "The prototype demonstrates how field work can continue without a live connection and how pending records can remain visible. It uses sample jobs and browser storage; GPS and server sync are simulated. It is not a native mobile app."
+        }
+      ]
+    }
+  ],
+  cta: {
+    title: "Have a Project in Mind? Let's Discuss!",
+    href: "/services#contact"
+  }
+};
+
+export const flowDesk = {
+  slug: "flowdesk",
+  name: "FlowDesk",
+  seoTitle: "FlowDesk Case Study: Workflow automation with human approval | ERS TECH",
+  seoDescription: "A workflow prototype that lets teams review and edit an agent’s proposed action before it moves forward.",
+  ogImage: "/assets/case-studies/flowdesk/hero.webp",
+  hero: {
+    h1: "FlowDesk: Workflow automation with human approval",
+    kicker: "INTERACTIVE PROTOTYPE",
+    title: "Workflow automation with human approval",
+    subtitle: "A workflow prototype that lets teams review and edit an agent’s proposed action before it moves forward.",
+    image: {
+      src: "/assets/case-studies/flowdesk/hero.webp",
+      alt: "FlowDesk visual workflow builder with trigger, agent, and decision steps"
+    }
+  },
+  theme: {
+    accent: "#7045be"
+  },
+  sections: [
+    {
+      id: "overview",
+      title: "Overview",
+      blocks: [
+        {
+          type: "p",
+          text: "Handling a routine request can mean moving between a form, a team inbox and a tracking tool. FlowDesk puts the steps, the suggested next action and the approval decision in one place. Its sample lead workflow makes the handoff from agent to reviewer visible."
+        }
+      ]
+    },
+    {
+      id: "challenge",
+      title: "The Challenge",
+      layout: "cards",
+      cards: [
+        {
+          title: "Scattered workflow steps",
+          text: "With information spread across tools, it is easy to lose track of who owns the next action."
+        },
+        {
+          title: "Actions need review",
+          text: "A proposed customer message can be useful without being ready to send."
+        },
+        {
+          title: "Decisions need a record",
+          text: "Reviewers should be able to see what was proposed, what was decided and how the run ended."
+        }
+      ],
+      blocks: []
+    },
+    {
+      id: "solution",
+      title: "The Solution",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            {
+              label: "Visual builder",
+              text: "Arrange triggers, actions and decision steps in a workflow."
+            },
+            {
+              label: "Agent workspace",
+              text: "Try predefined responses for sales, support and finance scenarios."
+            },
+            {
+              label: "Approval queue",
+              text: "Review and edit a proposed message, then approve or reject it."
+            },
+            {
+              label: "Execution history",
+              text: "Follow the simulated run and inspect the recorded decision."
+            }
+          ]
+        }
+      ],
+      image: {
+        src: "/assets/case-studies/flowdesk/approval-queue.webp",
+        alt: "FlowDesk approval screen for reviewing a proposed agent action"
+      }
+    },
+    {
+      id: "walkthrough",
+      title: "Demo Walkthrough",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            {
+              label: "Run the sample workflow",
+              text: "Start the lead qualification example to create a proposed follow-up."
+            },
+            {
+              label: "Review the draft",
+              text: "Open the approval queue and edit the message before deciding."
+            },
+            {
+              label: "Check the outcome",
+              text: "Approve or reject the action, then open the execution log to see the result."
+            }
+          ]
+        }
+      ],
+      image: {
+        src: "/assets/case-studies/flowdesk/execution-log.webp",
+        alt: "FlowDesk execution log showing workflow status"
+      }
+    },
+    {
+      id: "prototype-scope",
+      title: "What the Prototype Demonstrates",
+      blocks: [
+        {
+          type: "p",
+          text: "The prototype demonstrates where a human decision fits in a workflow and what the team can review afterward. Responses are predefined, integrations are simulated and analytics are illustrative. The demo sends no emails and creates no real invoices."
+        }
+      ]
+    }
+  ],
+  cta: {
+    title: "Have a Project in Mind? Let's Discuss!",
+    href: "/services#contact"
+  }
+};
+
+export const commerceBridgeAi = {
+  slug: "commercebridge-ai",
+  name: "CommerceBridge AI",
+  seoTitle: "CommerceBridge AI Case Study: A store assistant for WooCommerce | ERS TECH",
+  seoDescription: "A WooCommerce-style prototype for store insights and coupon proposals, with the merchant in control of approval.",
+  ogImage: "/assets/case-studies/commercebridge-ai/hero.webp",
+  hero: {
+    h1: "CommerceBridge AI: A store assistant for WooCommerce",
+    kicker: "INTERACTIVE PROTOTYPE",
+    title: "A store assistant for WooCommerce",
+    subtitle: "A WooCommerce-style prototype for store insights and coupon proposals, with the merchant in control of approval.",
+    image: {
+      src: "/assets/case-studies/commercebridge-ai/hero.webp",
+      alt: "CommerceBridge AI demo store overview with sample revenue, order and inventory figures"
+    }
+  },
+  theme: {
+    accent: "#147b62"
+  },
+  sections: [
+    {
+      id: "overview",
+      title: "Overview",
+      blocks: [
+        {
+          type: "p",
+          text: "A store manager often has to move between inventory, orders and promotions to answer a question and act on it. CommerceBridge AI places a conversational assistant beside a sample storefront dashboard. Coupon requests become editable proposals with a clear approval step."
+        }
+      ]
+    },
+    {
+      id: "challenge",
+      title: "The Challenge",
+      layout: "cards",
+      cards: [
+        {
+          title: "Store data lives in separate views",
+          text: "Stock, order and sales questions often mean checking more than one screen."
+        },
+        {
+          title: "Promotion details matter",
+          text: "A proposed coupon needs the right discount, eligible category, expiry and usage limit."
+        },
+        {
+          title: "Store changes need accountability",
+          text: "The merchant should be able to review what is proposed and see what happened afterward."
+        }
+      ],
+      blocks: []
+    },
+    {
+      id: "solution",
+      title: "The Solution",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            {
+              label: "Store insights",
+              text: "Use fictional product, order and sales data to explore common questions and filters."
+            },
+            {
+              label: "Coupon proposals",
+              text: "Review and edit the discount, eligibility, expiry and usage limit before deciding."
+            },
+            {
+              label: "Activity history",
+              text: "See demo queries and approval decisions in the browser’s activity view."
+            }
+          ]
+        }
+      ],
+      image: {
+        src: "/assets/case-studies/commercebridge-ai/coupon-approval.webp",
+        alt: "CommerceBridge AI coupon proposal with editable approval fields"
+      }
+    },
+    {
+      id: "walkthrough",
+      title: "Demo Walkthrough",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            {
+              label: "Request a coupon",
+              text: "Ask the assistant to draft a promotion for the fictional store."
+            },
+            {
+              label: "Review the terms",
+              text: "Adjust the proposed offer and either approve or reject it."
+            },
+            {
+              label: "Inspect the record",
+              text: "Open activity history to confirm that the demo recorded the decision."
+            }
+          ]
+        }
+      ],
+      image: {
+        src: "/assets/case-studies/commercebridge-ai/activity-log.webp",
+        alt: "CommerceBridge AI local activity log for demo store actions"
+      }
+    },
+    {
+      id: "prototype-scope",
+      title: "What the Prototype Demonstrates",
+      blocks: [
+        {
+          type: "p",
+          text: "This prototype uses fictional store data, predefined responses and a simulated MCP connection. It does not connect to or change a WooCommerce store. The demo is not an installable WordPress plugin."
+        }
+      ]
+    }
+  ],
+  cta: {
+    title: "Have a Project in Mind? Let's Discuss!",
+    href: "/services#contact"
+  }
+};
+
 // All case studies map
 export const caseStudies = {
   aconomy,
@@ -1962,6 +2330,9 @@ export const caseStudies = {
   "card-access": cardAccess,
   cardaccess: cardAccess,
   "adm-card": cardAccess,
+  "fieldroute": fieldRoute,
+  "flowdesk": flowDesk,
+  "commercebridge-ai": commerceBridgeAi,
 };
 
 // Explicit mapping table (data.json ID and slider project names -> case study slug)
@@ -1983,6 +2354,9 @@ export const projectToCaseStudyMap = {
     15: "focusmonk",
     16: "a-bot",
     17: "koker",
+    18: "fieldroute",
+    19: "flowdesk",
+    20: "commercebridge-ai",
   },
   bySliderName: {
     Aconomy: "aconomy",

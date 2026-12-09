@@ -183,7 +183,7 @@ function FeaturedProjects({ initialProjects = [] }) {
                     <div className="overlay">
                       <Link
                         href={item.url}
-                        target="_blank"
+                        target={item.url?.startsWith("/portfolio/") ? undefined : "_blank"}
                         className="icon"
                         title={item.name}
                       >
@@ -192,7 +192,7 @@ function FeaturedProjects({ initialProjects = [] }) {
                     </div>
                   </Box>
                   <Box className="text-center">
-                    <Link href={item.url} target="_blank" rel="noopener noreferrer">
+                    <Link href={item.url} target={item.url?.startsWith("/portfolio/") ? undefined : "_blank"} rel="noopener noreferrer">
                       <Typography
                         variant="h6"
                         component="h3"

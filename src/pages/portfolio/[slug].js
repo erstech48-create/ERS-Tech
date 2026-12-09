@@ -667,6 +667,9 @@ export async function getStaticPaths() {
 
 // Project facts shown under the hero (kept here so caseStudies.js stays content-only)
 const CASE_META = {
+  "fieldroute": { industry: "Field Service Operations", platform: "Mobile-first Web Prototype", stack: "HTML · CSS · JavaScript · Browser storage" },
+  "flowdesk": { industry: "Business Process Automation", platform: "Web Prototype", stack: "HTML · CSS · JavaScript · Browser storage" },
+  "commercebridge-ai": { industry: "E-commerce Operations", platform: "Web Prototype for WooCommerce", stack: "HTML · CSS · JavaScript · Browser storage" },
   aconomy: { industry: "Fintech · Crypto", platform: "Web & Mobile", stack: "Next.js · Node.js · MongoDB" },
   salharo: { industry: "E-commerce", platform: "Web", stack: "Next.js · Node.js · MongoDB" },
   wise1ne: { industry: "HR Tech · SaaS", platform: "Web & Mobile", stack: "React · React Native · Node.js · MongoDB" },
