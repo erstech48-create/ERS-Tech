@@ -39,6 +39,7 @@
 .eh-nav {
   display: none;
   margin-left: auto;
+  margin-right: auto;
 }
 .eh-nav ul {
   display: flex;
@@ -341,9 +342,6 @@ html.eh-locked body {
   .eh-cta {
     display: flex;
   }
-  .eh-nav {
-    margin-right: 8px;
-  }
   .eh-nav ul {
     gap: 4px;
   }
@@ -370,9 +368,6 @@ html.eh-locked body {
   .eh-logo { width: 125px; }
   .eh-logo img {
     width: 125px !important;
-  }
-  .eh-nav {
-    margin-right: 12px;
   }
   .eh-nav ul {
     gap: 6px;
