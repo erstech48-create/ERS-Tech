@@ -10,8 +10,8 @@ function HomePage() {
   return (
     <>
       <Head
-        title="ERS TECH - Custom Software & Blockchain Solutions"
-        description="Discover ERS TECH, a leading software development company specializing in Fintech and blockchain solutions. Empower your business with cutting-edge technology."
+        title="Custom Software Development Company | ERS TECH"
+        description="ERS TECH builds payment platforms, web and mobile apps, and AI automations. Explore our work and discuss your project with our development team."
         canonicalUrl="https://erstech.org/"
       />
       <ScrollStory />

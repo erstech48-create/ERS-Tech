@@ -17,7 +17,7 @@ function index({ initialStack = null, allStacks = null }) {
     <>
       <Head
         title="Software Development Services | ERS TECH"
-        description="Explore ERS TECH software development services. We deliver custom web, mobile, blockchain, and fintech solutions tailored to accelerate your business growth."
+        description="Explore custom software, web and mobile app development, AI automation and blockchain services. See ERS TECH projects and request a quote."
         canonicalUrl="https://erstech.org/services"
         breadcrumbs={[
           { name: "Home", item: "https://erstech.org/" },
@@ -29,7 +29,7 @@ function index({ initialStack = null, allStacks = null }) {
           btnText={"Services"}
           Mainheading={"Our Expertise in  <br /> Software Development"}
           subHeading={
-            "At ERS TECH, we specialize in delivering cutting-edge software solutions tailored to meet your business needs. From Fintech systems and blockchain development to educational platforms and beyond, our team of experts is committed to innovation, quality, and excellence. Let us transform your ideas into powerful digital solutions."
+            "We build software for the way your team works. Our projects range from merchant dashboards and payment gateways to staff scheduling apps and online stores."
           }
           img={ServicesGraphic}
           width={"90%"}

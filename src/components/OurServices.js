@@ -25,7 +25,7 @@ function OurServices({ title, page }) {
       image: Weblogo,
       title: "Web Development",
       description:
-        "Empowering your business with dynamic, user-friendly websites tailored to deliver seamless experiences and drive growth effectively.",
+        "We build web apps and online stores that connect checkout, order tracking and fulfilment.",
     },
     {
       image: UIlogo,
@@ -37,25 +37,35 @@ function OurServices({ title, page }) {
       image: MobApp,
       title: "Mobile App Development",
       description:
-        "We create intuitive, high-performance mobile apps tailored to your business needs, ensuring seamless user experiences and innovation.",
+        "We build React Native apps for iOS and Android, including tools for shifts and attendance.",
     },
     {
       image: softwareDev,
       title: "Software Development",
-      description:
-        "We deliver robust and tailored software solutions, simplifying complex challenges to empower businesses with innovation and efficiency.",
+      description: (
+        <>
+          We build custom software for{" "}
+          <Link
+            href="/portfolio/quikipay"
+            className="underline underline-offset-4 hover:text-[#FF7803] transition-colors"
+          >
+            payment gateway
+          </Link>{" "}
+          systems, merchant portals and staff scheduling.
+        </>
+      ),
     },
     {
       image: AIRobots,
       title: "AI / Robotics",
       description:
-        "We deliver AI-driven and robotic solutions, revolutionizing industries with intelligent automation and smart technologies for enhanced productivity.",
+        "We build AI agents and bots that connect existing systems and automate routine tasks.",
     },
     {
       image: Blockchain,
       title: "Blockchain Development",
       description:
-        "We deliver secure, scalable blockchain solutions tailored to your business, ensuring seamless integration and transformative results.",
+        "We develop wallet and exchange software for teams building digital asset products.",
     },
   ];
 
@@ -149,9 +159,9 @@ function OurServices({ title, page }) {
               component={"p"}
               gutterBottom
             >
-              We provide innovative software solutions, including web and mobile
-              app development, cloud computing, and custom software design, to
-              empower businesses with cutting-edge technology.
+              We build web and mobile applications, custom business platforms,
+              AI automations, and blockchain software designed around real
+              operational workflows.
             </Typography>
           </Reveal>
         </Box>
