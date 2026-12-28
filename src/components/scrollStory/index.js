@@ -23,6 +23,11 @@ export default function ScrollStory() {
     const root = document.documentElement;
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     let done = false;
+    let enteredTimer = null;
+    let btnsEl = null;
+    let onAnimEnd = null;
+    const markEntered = () => root.classList.add("hs-entered");
+
     const finish = () => {
       if (done) return;
       done = true;
@@ -34,37 +39,61 @@ export default function ScrollStory() {
         sessionStorage.removeItem("hs-scroll-ratio");
         window.scrollTo(0, r * document.documentElement.scrollHeight);
       }
-      // after the last intro line has finished (.55s delay + .8s) - no end jump
-      setTimeout(() => {
-        root.classList.add("hs-entered");
-      }, 1500);
+      if (!root.classList.contains("hs-entered")) {
+        // Wait for the last intro element (.hs-btns: .55s delay + .8s) to finish before locking hs-entered
+        btnsEl = document.querySelector(".hs-hero-text > .hs-btns");
+        if (btnsEl) {
+          onAnimEnd = () => {
+            markEntered();
+            btnsEl?.removeEventListener("animationend", onAnimEnd);
+          };
+          btnsEl.addEventListener("animationend", onAnimEnd, { once: true });
+        }
+        enteredTimer = window.setTimeout(markEntered, 2500);
+      }
     };
 
-    if (root.classList.contains("hs-ready")) {
-      root.classList.add("hs-entered");
+    if (root.classList.contains("hs-ready") || !root.classList.contains("hs-loading")) {
+      markEntered();
       finish();
     } else {
-      // Wait for the real Poppins files, not just document.fonts.ready: on a first
-      // (uncached) production visit "ready" can resolve before the font request
-      // starts, so the intro played in the fallback font and then visibly
-      // re-drew when Poppins arrived (the hero text looked like it loaded twice).
-      const fam = getComputedStyle(root).getPropertyValue("--font-poppins").trim();
+      // Wait for the real Poppins webfont files (not the fallback metric face or
+      // bare document.fonts.ready) before revealing the hero, so the text never
+      // animates in fallback Arial and visibly swaps/re-draws when Poppins arrives.
+      const rawFam = getComputedStyle(root).getPropertyValue("--font-poppins").trim();
+      let primaryFam = rawFam ? rawFam.split(",")[0].trim() : "";
+      if (!primaryFam && document.fonts) {
+        for (const face of document.fonts) {
+          const famName = (face.family || "").replace(/['"]/g, "");
+          if (/poppins/i.test(famName) && !/fallback/i.test(famName)) {
+            primaryFam = `"${famName}"`;
+            break;
+          }
+        }
+      }
+      const heroSample =
+        "Transform Your Ideas Into Intelligent Solutions. BLOCKCHAIN · FINTECH · AI YOUR VISION, OUR CODE. View Our Work Talk to Sales";
+      const weights = ["400", "500", "600", "700"];
+
       const fontsLoaded =
-        fam && document.fonts?.load
+        primaryFam && document.fonts?.load
           ? Promise.all(
-              ["400", "500", "600", "700"].map((w) =>
-                document.fonts.load(`${w} 40px ${fam}`, "Transform Your Ideas").catch(() => null)
+              weights.map((w) =>
+                document.fonts.load(`${w} 40px ${primaryFam}`, heroSample).catch(() => null)
               )
             ).then(() => document.fonts.ready)
           : document.fonts?.ready ?? Promise.resolve();
+
       Promise.race([
         Promise.all([fontsLoaded, globeReady, wait(600)]),
-        wait(3000), // safety: never block longer than 3s
+        wait(5000), // safety cap on very slow networks
       ]).then(finish);
     }
 
     return () => {
       window.clearTimeout(id);
+      if (enteredTimer) window.clearTimeout(enteredTimer);
+      if (btnsEl && onAnimEnd) btnsEl.removeEventListener("animationend", onAnimEnd);
       window.removeEventListener("load", refresh);
     };
   }, []);

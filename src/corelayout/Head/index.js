@@ -78,9 +78,9 @@ const Default = ({
     breadcrumbSchema = buildBreadcrumb(crumbs);
   }
 
-  // Determine if current page uses the .hero-bg component
+  // Determine if current page uses the legacy .hero-bg component (home uses HeroScene canvas)
   const currentPath = router?.pathname || "";
-  const usesHeroBg = ["/", "/home", "/about-us", "/services", "/portfolio", "/careers"].includes(currentPath);
+  const usesHeroBg = ["/about-us", "/services", "/portfolio", "/careers"].includes(currentPath);
 
   return (
     <Head>

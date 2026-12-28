@@ -10,7 +10,7 @@ function pricing() {
     <>
       <Head
         title="Transparent Software Development Pricing | ERS TECH"
-        description="Get transparent, competitive pricing for software development services at ERS TECH. We deliver top-quality digital solutions tailored to your business budget."
+        description="Compare ERS TECH engagement options for technical support, custom development, or to hire a dedicated software development team for your project."
         canonicalUrl="https://erstech.org/pricing"
         breadcrumbs={[
           { name: "Home", item: "https://erstech.org/" },

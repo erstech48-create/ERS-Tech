@@ -15,9 +15,9 @@ export const L = (label, text) => ({ label, text });
 export const aconomy = {
   slug: "aconomy",
   name: "Aconomy",
-  seoTitle: "Aconomy Case Study: Crypto Exchange & Wallet | ERS TECH",
+  seoTitle: "Aconomy: Crypto Wallet & Exchange Case Study | ERS TECH",
   seoDescription:
-    "How ERS TECH built Aconomy, a crypto platform with trading, exchange, wallet, marketplace, crypto cards and staking, using Next.js, Node.js and MongoDB.",
+    "Crypto wallet and exchange case study: how ERS TECH built Aconomy with multi-asset BTC, ETH and USDT balances, Web3 transactions, 2FA security, and staking.",
   ogImage: "/assets/case-studies/aconomy/hero.webp",
   hero: {
     h1: "Aconomy: Complete Crypto Platform",
@@ -247,9 +247,9 @@ export const aconomy = {
 export const salharo = {
   slug: "salharo",
   name: "Salharo",
-  seoTitle: "Salharo Case Study: E-commerce Platform | ERS TECH",
+  seoTitle: "Salharo: Custom E-Commerce Platform Case Study | ERS TECH",
   seoDescription:
-    "How ERS TECH built Salharo, a multilingual e-commerce platform with Stripe payments, ShipBob tracking and a role-based admin panel, on Next.js and Node.js.",
+    "Custom e-commerce platform case study: how ERS TECH built Salharo with Stripe checkout integration, ShipBob tracking, and multilingual support on Next.js and Node.js.",
   ogImage: "/assets/case-studies/salharo/hero.webp",
   hero: {
     h1: "Salharo: Revolutionizing e-commerce with Smart Technology",
@@ -283,7 +283,7 @@ export const salharo = {
           ),
           L(
             "Smooth Payment Integration:",
-            "Implementing a reliable and secure payment gateway that supports various cards.",
+            "Integrating a reliable and secure Stripe checkout flow that supports major payment cards.",
           ),
           L(
             "Shipping Integration & Tracking:",
@@ -417,9 +417,9 @@ export const salharo = {
 export const wise1ne = {
   slug: "wise1ne",
   name: "Wise1ne",
-  seoTitle: "Wise1ne HRMS Case Study: Attendance & Shifts | ERS TECH",
+  seoTitle: "Wise1ne: Custom HR Software Case Study | ERS TECH",
   seoDescription:
-    "How ERS TECH built Wise1ne, an HRMS with geofenced attendance, shift scheduling, UK leave policies, payroll and a React Native mobile app for staff.",
+    "Custom HR software case study: how ERS TECH built Wise1ne with geofenced attendance, shift scheduling, UK leave policies, and a React Native staff app.",
   ogImage: "/assets/case-studies/wise1ne/hero.webp",
   hero: {
     h1: "Wise1ne: HRMS with Geofenced Attendance and Shift Management",
@@ -1040,9 +1040,9 @@ export const bccoin = {
 export const aBot = {
   slug: "a-bot",
   name: "A-Bot",
-  seoTitle: "A-Bot Case Study: AI Telegram Crypto Bot | ERS TECH",
+  seoTitle: "A-Bot: AI Telegram Bot Development Case Study | ERS TECH",
   seoDescription:
-    "How ERS TECH built A-Bot, an AI-powered Telegram Crypto Agent enabling multi-asset wallet operations, trading, AML compliance, and financial automation.",
+    "AI Telegram bot development case study: how ERS TECH built A-Bot for wallet balance checks, deposit QR retrieval, AML risk checks, limit orders, and 2FA security.",
   ogImage: "/assets/case-studies/a-bot/hero.png",
   hero: {
     h1: "A-Bot: AI Telegram Crypto Bot",
@@ -1256,14 +1256,14 @@ export const aBot = {
 export const quikipay = {
   slug: "quikipay",
   name: "QuikiPay",
-  seoTitle: "QuikiPay Case Study: Global Payment Gateway | ERS TECH",
+  seoTitle: "QuikiPay: Payment Gateway Development Case Study | ERS TECH",
   seoDescription:
-    "How ERS TECH engineered QuikiPay, a scalable payment gateway supporting cards, crypto, bank transfers, real-time analytics, and automated payouts.",
+    "Payment gateway development case study: how ERS TECH built QuikiPay with cards, crypto, bank transfers, merchant reporting, developer APIs, and automated payouts.",
   ogImage: "/assets/projects/Mockups/quikipay.webp",
   hero: {
-    h1: "QuikiPay: Global Payment Gateway Provider",
-    kicker: "GLOBAL PAYMENT GATEWAY SOLUTION",
-    title: "Global Payment Gateway Solution",
+    h1: "QuikiPay: Custom Payment Gateway Platform",
+    kicker: "CUSTOM PAYMENT GATEWAY SOLUTION",
+    title: "Custom Payment Gateway Platform",
     image: {
       src: "/assets/projects/Mockups/quikipay.webp",
       alt: "QuikiPay payment gateway platform preview",
@@ -1286,7 +1286,7 @@ export const quikipay = {
       title: "Introduction",
       blocks: [
         p(
-          "In today's fast-paced digital economy, businesses demand seamless, secure, and versatile payment solutions. Our client approached us to build a robust payment gateway provider platform capable of handling multiple transaction methods, supporting global currencies (fiat and crypto), and empowering developers and merchants with tools for integration, management, and reporting. This case study outlines the journey from ideation to execution of a world-class payment system.",
+          "Businesses processing international payments need secure, multi-method infrastructure. Our client approached ERS TECH to build a custom payment gateway platform supporting cards, cryptocurrency, and bank transfers, alongside merchant reporting, developer integration APIs, and automated payouts. This case study outlines the architecture and engineering behind the system.",
         ),
       ],
     },
@@ -1407,7 +1407,7 @@ export const quikipay = {
       title: "Conclusion",
       blocks: [
         p(
-          "This project is a testament to our ability to develop scalable fintech platforms that meet complex business requirements. The Payment Gateway Provider System bridges traditional and modern financial ecosystems, offering merchants and developers a reliable, secure, and future-proof solution. With full support for crypto and fiat, smart features, and a user-friendly dashboard, the system sets a new benchmark in digital payments.",
+          "This project demonstrates our ability to engineer scalable fintech platforms tailored to complex payment requirements. The custom payment gateway platform bridges traditional and digital financial ecosystems, giving merchants and developers tools for multi-method payments, reporting, and automated settlements.",
         ),
       ],
     },
@@ -1763,9 +1763,9 @@ export const koker = {
 export const cardAccess = {
   slug: "card-access",
   name: "Card Access",
-  seoTitle: "Card Access Case Study: Crypto Card FinTech System | ERS TECH",
+  seoTitle: "Card Access: Card Management Software Case Study | ERS TECH",
   seoDescription:
-    "How ERS TECH built Card Access, a crypto card fintech management platform with mediator admin portals, multi-tier commission structures, and user self-service card management.",
+    "Card management software case study: how ERS TECH built Card Access with an admin/mediator portal for operations and a user portal for card funding and transactions.",
   ogImage: "/assets/case-studies/card-access/hero.webp",
   hero: {
     h1: "Card Access: Crypto Card FinTech Management Platform",

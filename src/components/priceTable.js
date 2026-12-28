@@ -125,9 +125,9 @@ function PriceTable() {
                 component={"p"}
                 gutterBottom
               >
-                Choose the right plan and get access to high-quality services and
-                expert support that will help your business succeed. Explore our
-                pricing options and find the perfect fit for your goals!
+                Choose an engagement model for technical support, custom
+                development, or to hire a dedicated software development team
+                aligned with your roadmap and delivery goals.
               </Typography>
             </Reveal>
           </Box>
